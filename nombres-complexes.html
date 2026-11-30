@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cahier de maths 6ᵉ — exercices résolus</title>
-<meta name="description" content="Les 330 exercices des cours de 6e sur les nombres complexes, les fonctions réciproques, les fonctions cyclométriques et les fonctions exponentielles et logarithmiques, avec réponses et solutions détaillées.">
+<meta name="description" content="Les 380 exercices des cours de 6e sur les nombres complexes, les fonctions réciproques, les fonctions cyclométriques, les fonctions exponentielles et logarithmiques et l’analyse combinatoire, avec réponses et solutions détaillées.">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -397,13 +397,14 @@ footer.foot em{font-style:italic}
 
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Mathématiques · 6ᵉ · 330 exercices résolus</p>
-    <h1>Quatre chapitres,<br><em>tous les exercices</em></h1>
+    <p class="eyebrow">Mathématiques · 6ᵉ · 380 exercices résolus</p>
+    <h1>Cinq chapitres,<br><em>tous les exercices</em></h1>
     <div class="tabs" role="tablist" aria-label="Chapitre">
       <button type="button" class="tab" role="tab" data-course="complexes" aria-selected="true">Nombres complexes <span class="cnt">126</span></button>
       <button type="button" class="tab" role="tab" data-course="recip" aria-selected="false">Fonctions réciproques <span class="cnt">26</span></button>
       <button type="button" class="tab" role="tab" data-course="cyclo" aria-selected="false">Fonctions cyclométriques <span class="cnt">48</span></button>
       <button type="button" class="tab" role="tab" data-course="explog" aria-selected="false">Exponentielles et logarithmes <span class="cnt">130</span></button>
+      <button type="button" class="tab" role="tab" data-course="combi" aria-selected="false">Analyse combinatoire <span class="cnt">50</span></button>
     </div>
   </header>
 </div>
@@ -589,6 +590,24 @@ footer.foot em{font-style:italic}
         <li><a href="#e-explog-et3" data-sec="e-explog-et3"><span>Ex. 3 · p. 37</span><span class="n" data-count="e-explog-et3">0/1</span></a></li>
         <li><a href="#e-explog-et4" data-sec="e-explog-et4"><span>Ex. 4 · p. 37</span><span class="n" data-count="e-explog-et4">0/5</span></a></li>
         <li><a href="#e-explog-et5" data-sec="e-explog-et5"><span>Ex. 5 · p. 37</span><span class="n" data-count="e-explog-et5">0/3</span></a></li>
+      </ol>
+      <ol class="toc-list" data-course="combi" data-mode="theme" hidden>
+        <li><a href="#k-mult" data-sec="k-mult"><span>Principe de multiplication</span><span class="n" data-count="k-mult">0/5</span></a></li>
+        <li><a href="#k-perm" data-sec="k-perm"><span>Permutations</span><span class="n" data-count="k-perm">0/5</span></a></li>
+        <li><a href="#k-permrep" data-sec="k-permrep"><span>Permutations avec répétitions</span><span class="n" data-count="k-permrep">0/4</span></a></li>
+        <li><a href="#k-arr" data-sec="k-arr"><span>Arrangements</span><span class="n" data-count="k-arr">0/7</span></a></li>
+        <li><a href="#k-arrrep" data-sec="k-arrrep"><span>Arrangements avec répétition</span><span class="n" data-count="k-arrrep">0/4</span></a></li>
+        <li><a href="#k-comb" data-sec="k-comb"><span>Combinaisons</span><span class="n" data-count="k-comb">0/13</span></a></li>
+        <li><a href="#k-pascal" data-sec="k-pascal"><span>Triangle de Pascal</span><span class="n" data-count="k-pascal">0/2</span></a></li>
+        <li><a href="#k-newton" data-sec="k-newton"><span>Binôme de Newton</span><span class="n" data-count="k-newton">0/10</span></a></li>
+      </ol>
+      <ol class="toc-list" data-course="combi" data-mode="exo" hidden>
+        <li><a href="#e-combi-intro" data-sec="e-combi-intro"><span>Problèmes · p. 1</span><span class="n" data-count="e-combi-intro">0/11</span></a></li>
+        <li><a href="#e-combi-cours" data-sec="e-combi-cours"><span>Cours · p. 2-6</span><span class="n" data-count="e-combi-cours">0/7</span></a></li>
+        <li><a href="#e-combi-v1" data-sec="e-combi-v1"><span>Variés 1-10</span><span class="n" data-count="e-combi-v1">0/10</span></a></li>
+        <li><a href="#e-combi-v2" data-sec="e-combi-v2"><span>Variés 11-20</span><span class="n" data-count="e-combi-v2">0/10</span></a></li>
+        <li><a href="#e-combi-pascal" data-sec="e-combi-pascal"><span>Pascal · p. 9-10</span><span class="n" data-count="e-combi-pascal">0/2</span></a></li>
+        <li><a href="#e-combi-newton" data-sec="e-combi-newton"><span>Binôme · p. 12</span><span class="n" data-count="e-combi-newton">0/10</span></a></li>
       </ol>
     </nav>
 
@@ -10161,15 +10180,1236 @@ footer.foot em{font-style:italic}
     </section>
     </div>
   </div>
+  <div class="course" id="course-combi" hidden>
+    <div class="course-intro">
+      <p class="lede">Principe de multiplication, permutations, arrangements et combinaisons, avec ou sans répétition, triangle de Pascal et binôme de Newton — les problèmes introductifs, les exemples du cours et les 20 exercices variés, résolus pas à pas.</p>
+      <svg class="viz" viewBox="0 0 244 190" role="img" aria-label="Arbre de décision : si l’ordre ne compte pas, combinaison ; si l’ordre compte, arrangement sans répétition ou arrangement avec répétition n puissance k">
+  <g font-family="IBM Plex Mono, monospace" font-size="10.5">
+  <path d="M122 30L40 140" stroke="var(--ink-3)" stroke-width="1.2" fill="none"/>
+  <text x="62" y="86" fill="var(--ink-3)" text-anchor="middle" font-style="italic">non</text>
+  <path d="M122 30L162 70" stroke="var(--ink-3)" stroke-width="1.2" fill="none"/>
+  <text x="154" y="46" fill="var(--ink-3)" text-anchor="middle" font-style="italic">oui</text>
+  <path d="M162 94L122 140" stroke="var(--ink-3)" stroke-width="1.2" fill="none"/>
+  <text x="124" y="120" fill="var(--ink-3)" text-anchor="middle" font-style="italic">non</text>
+  <path d="M162 94L202 140" stroke="var(--ink-3)" stroke-width="1.2" fill="none"/>
+  <text x="208" y="120" fill="var(--ink-3)" text-anchor="middle" font-style="italic">oui</text>
+  <rect x="54" y="4" width="136" height="26" rx="6" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.4"/>
+  <text x="122" y="20" fill="var(--ink)" text-anchor="middle" font-weight="600">L’ordre compte ?</text>
+  <rect x="104" y="70" width="116" height="24" rx="6" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.4"/>
+  <text x="162" y="86" fill="var(--ink)" text-anchor="middle" font-weight="600">Répétitions ?</text>
+  <rect x="2" y="140" width="78" height="46" rx="6" fill="var(--surface)" stroke="var(--real)" stroke-width="1.4"/>
+  <text x="41" y="156" fill="var(--real)" text-anchor="middle" font-weight="600">COMBINAISON</text>
+  <text x="41" y="172" fill="var(--ink)" text-anchor="middle" font-weight="400">Aₙᵏ / k!</text>
+  <rect x="84" y="140" width="76" height="46" rx="6" fill="var(--surface)" stroke="var(--imag)" stroke-width="1.4"/>
+  <text x="122" y="156" fill="var(--imag)" text-anchor="middle" font-weight="600">ARRANGEMT</text>
+  <text x="122" y="172" fill="var(--ink)" text-anchor="middle" font-weight="400">n!/(n−k)!</text>
+  <rect x="164" y="140" width="78" height="46" rx="6" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="1.4"/>
+  <text x="203" y="156" fill="var(--ink-2)" text-anchor="middle" font-weight="600">AVEC RÉP.</text>
+  <text x="203" y="172" fill="var(--ink)" text-anchor="middle" font-weight="400">nᵏ</text>
+  </g>
+</svg>
+    </div>
+    <div class="memo">
+      <h2>L’essentiel en huit lignes</h2>
+      <p class="sub">Deux questions suffisent : l’ordre compte-t-il ? les répétitions sont-elles permises ?<button type="button" class="btn-sm js-formules memo-go" aria-controls="ws">Formulaire complet →</button></p>
+      <dl>
+        <div><dt>Multiplication</dt><dd>Choix successifs : $n_{1}\times n_{2}\times n_{3}\times\cdots$</dd></div>
+        <div><dt>Permutation</dt><dd>Ranger les $n$ objets : $P_{n}=n!$ ; table ronde : $(n-1)!$</dd></div>
+        <div><dt>Avec répétitions</dt><dd>Objets identiques : $\dfrac{n!}{n_{1}!\,n_{2}!\cdots n_{r}!}$ (anagrammes)</dd></div>
+        <div><dt>Arrangement</dt><dd>$k$ parmi $n$, ordre, sans répétition : $A_{n}^{k}=\dfrac{n!}{(n-k)!}$</dd></div>
+        <div><dt>Avec répétition</dt><dd>$k$ parmi $n$, ordre, avec répétition : $\overline{A}_{n}^{\,k}=n^{k}$</dd></div>
+        <div><dt>Combinaison</dt><dd>$k$ parmi $n$, sans ordre : $C_{n}^{k}=\dfrac{A_{n}^{k}}{k!}=\dfrac{n!}{(n-k)!\,k!}$</dd></div>
+        <div><dt>Pascal</dt><dd>$C_{n}^{k}=C_{n}^{n-k}$ ; $C_{n}^{k}=C_{n-1}^{k-1}+C_{n-1}^{k}$ ; $C_{n}^{0}=C_{n}^{n}=1$ ; $0!=1$</dd></div>
+        <div><dt>Newton</dt><dd>$(a+b)^{n}=\displaystyle\sum_{i=0}^{n}C_{n}^{i}\,a^{n-i}b^{i}$</dd></div>
+      </dl>
+    </div>
+    <div class="layout" data-mode="theme">
+    <section class="sec" id="k-mult">
+      <div class="sec-head">
+        <span class="kick">Pages 1, 2, 7 et 8</span>
+        <h2>Principe de multiplication</h2>
+        <p>Des choix successifs et indépendants : on multiplie les nombres de possibilités</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kc-voit" data-id="kc-voit" data-search="une voiture peut être équipée d’un moteur de 1900 cc, 2300 cc ou 2500 cc et est disponible en rouge, vert, gris ou blanc. combien y a-t-il de versions différentes de cette voiture ? 3 4=12 versions moteur : 3 possibilités couleur : 4 possibilités. chaque moteur se combine avec chaque couleur : principe de multiplication , 3 4=12 . p. 2 pages 1, 2, 7 et 8 principe de multiplication pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exemple</span><span class="ex-tag">p. 2</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Une voiture peut être équipée d’un moteur de 1900 cc, 2300 cc ou 2500 cc et est disponible en rouge, vert, gris ou blanc. Combien y a-t-il de versions différentes de cette voiture ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-voit">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-voit">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-voit"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$3\times4=12$ versions</div></div></div></div></div>
+          <div class="panel" id="s-kc-voit"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Moteur : $3$ possibilités ; couleur : $4$ possibilités.</div></li>
+          <li><div class="stp">Chaque moteur se combine avec chaque couleur : <strong>principe de multiplication</strong>, $3\times4=12$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-1" data-id="kp-1" data-search="combien peut-on former de « mots », ayant un sens ou non, de deux lettres, commençant par une voyelle et finissant par une consonne ? 6 20=120 mots principe de multiplication : on choisit la 1 re lettre, puis la 2 e , et on multiplie les nombres de possibilités. 1 re lettre : une voyelle parmi a, e, i, o, u, y : 6 possibilités. 2 e lettre : une consonne parmi les 26-6=20 restantes : 20 possibilités. total : 6 20=120 mots. (si l’on ne compte pas le y parmi les voyelles : 5 21=105 .) p. 1 pages 1, 2, 7 et 8 principe de multiplication page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 1</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien peut-on former de « mots », ayant un sens ou non, de deux lettres, commençant par une voyelle et finissant par une consonne ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-1">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-1">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-1"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$6\times20=120$ mots</div></div></div></div></div>
+          <div class="panel" id="s-kp-1"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><strong>Principe de multiplication</strong> : on choisit la 1<sup>re</sup> lettre, puis la 2<sup>e</sup>, et on multiplie les nombres de possibilités.</div></li>
+          <li><div class="stp">1<sup>re</sup> lettre : une voyelle parmi a, e, i, o, u, y : $6$ possibilités.</div></li>
+          <li><div class="stp">2<sup>e</sup> lettre : une consonne parmi les $26-6=20$ restantes : $20$ possibilités.</div></li>
+          <li><div class="stp">Total : $6\times20=120$ mots. (Si l’on ne compte pas le y parmi les voyelles : $5\times21=105$.)</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-8" data-id="kp-8" data-search="en belgique, les plaques minéralogiques comportent soit cinq caractères, soit six caractères (trois lettres suivies de trois chiffres). combien de plaques de chaque sorte peut-on distribuer ? six caractères : 26 3 10 3 =17 ,576 ,000 plaques. cinq caractères (deux lettres et trois chiffres, par exemple) : 26 2 10 3 =676 ,000 . chaque caractère est choisi indépendamment, avec répétition permise et ordre important : arrangements avec répétition + principe de multiplication. six caractères : 26 choix pour chacune des 3 lettres et 10 pour chacun des 3 chiffres : 26 3 10 3 =17 ,576 1 ,000=17 ,576 ,000 . cinq caractères : l’énoncé ne précise pas le format. avec deux lettres suivies de trois chiffres : 26 2 10 3 =676 ,000 avec une lettre et quatre chiffres : 26 10 4 =260 ,000 . demandez le format à votre professeur : la méthode reste la même. p. 1 pages 1, 2, 7 et 8 principe de multiplication page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 8</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">En Belgique, les plaques minéralogiques comportent soit cinq caractères, soit six caractères (trois lettres suivies de trois chiffres). Combien de plaques de chaque sorte peut-on distribuer ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-8">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-8">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-8"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>Six caractères : $26^{3}\times10^{3}=17\,576\,000$ plaques. Cinq caractères (deux lettres et trois chiffres, par exemple) : $26^{2}\times10^{3}=676\,000$.</div></div></div></div></div>
+          <div class="panel" id="s-kp-8"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Chaque caractère est choisi indépendamment, avec répétition permise et ordre important : <strong>arrangements avec répétition</strong> + principe de multiplication.</div></li>
+          <li><div class="stp">Six caractères : $26$ choix pour chacune des 3 lettres et $10$ pour chacun des 3 chiffres : $26^{3}\times10^{3}=17\,576\times1\,000=17\,576\,000$.</div></li>
+          <li><div class="stp">Cinq caractères : l’énoncé ne précise pas le format. Avec deux lettres suivies de trois chiffres : $26^{2}\times10^{3}=676\,000$ ; avec une lettre et quatre chiffres : $26\times10^{4}=260\,000$. Demandez le format à votre professeur : la méthode reste la même.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-10" data-id="kv-10" data-search="une plaque d’immatriculation contient 2 lettres distinctes suivies de 3 chiffres dont le premier est différent de zéro. combien de plaques différentes peut-on imprimer ? a 26 2 9 10 2 =650 900=585 ,000 lettres distinctes, ordre important : a 26 2 =26 25=650 . chiffres : le premier parmi 1 à 9 ( 9 choix), les deux suivants librement ( 10 choix chacun) : 9 10 10=900 . principe de multiplication : 650 900=585 ,000 . p. 7 pages 1, 2, 7 et 8 principe de multiplication pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 10</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Une plaque d’immatriculation contient 2 lettres distinctes suivies de 3 chiffres dont le premier est différent de zéro. Combien de plaques différentes peut-on imprimer ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-10">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-10">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-10"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$A_{26}^{2}\times9\times10^{2}=650\times900=585\,000$</div></div></div></div></div>
+          <div class="panel" id="s-kv-10"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Lettres distinctes, ordre important : $A_{26}^{2}=26\times25=650$.</div></li>
+          <li><div class="stp">Chiffres : le premier parmi $1$ à $9$ ($9$ choix), les deux suivants librement ($10$ choix chacun) : $9\times10\times10=900$.</div></li>
+          <li><div class="stp">Principe de multiplication : $650\times900=585\,000$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-19" data-id="kv-19" data-search="au menu d’un restaurant figurent 5 entrées, 10 plats de viande ou de poisson et 6 desserts. combien de repas complets différents peut-on former ? 5 10 6=300 repas un repas complet = une entrée, puis un plat, puis un dessert. principe de multiplication : 5 10 6=300 . p. 8 pages 1, 2, 7 et 8 principe de multiplication pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 19</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Au menu d’un restaurant figurent 5 entrées, 10 plats de viande ou de poisson et 6 desserts. Combien de repas complets différents peut-on former ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-19">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-19">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-19"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$5\times10\times6=300$ repas</div></div></div></div></div>
+          <div class="panel" id="s-kv-19"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Un repas complet = une entrée, puis un plat, puis un dessert.</div></li>
+          <li><div class="stp">Principe de multiplication : $5\times10\times6=300$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-perm">
+      <div class="sec-head">
+        <span class="kick">Pages 1 à 3 et 6</span>
+        <h2>Permutations sans répétition</h2>
+        <p>On range <strong>tous</strong> les $n$ objets : $P_{n}=n!$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kp-2" data-id="kp-2" data-search="à partir des chiffres 1, 2, 3 et 4, combien peut-on former de nombres naturels de 4 chiffres différents ? p 4 =4!=24 nombres l’ordre compte-t-il ? y a-t-il des répétitions ? oui, l’ordre compte ( 1234 4321 ) non, les chiffres sont différents et on utilise tous les 4 chiffres. c’est une permutation de 4 objets : 4 choix pour le 1 er chiffre, 3 pour le 2 e , 2 pour le 3 e , 1 pour le dernier. p 4 =4!=4 3 2 1=24 . p. 1 pages 1 à 3 et 6 permutations sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 2</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">À partir des chiffres 1, 2, 3 et 4, combien peut-on former de nombres naturels de 4 chiffres différents ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-2">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-2">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-2"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$P_{4}=4!=24$ nombres</div></div></div></div></div>
+          <div class="panel" id="s-kp-2"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><strong>L’ordre compte-t-il ? Y a-t-il des répétitions ?</strong> Oui, l’ordre compte ($1234\neq4321$) ; non, les chiffres sont différents ; et on utilise <strong>tous</strong> les 4 chiffres.</div></li>
+          <li><div class="stp">C’est une <strong>permutation</strong> de 4 objets : $4$ choix pour le 1<sup>er</sup> chiffre, $3$ pour le 2<sup>e</sup>, $2$ pour le 3<sup>e</sup>, $1$ pour le dernier.</div></li>
+          <li><div class="stp">$P_{4}=4!=4\times3\times2\times1=24$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-3a" data-id="kp-3a" data-search="à partir des neuf chiffres significatifs (de 1 à 9), combien peut-on former de nombres naturels de neuf chiffres différents ? p 9 =9!=362 ,880 nombres on range les 9 chiffres , sans répétition, dans un ordre : c’est une permutation de 9 objets. p 9 =9!=9 8 7 6 5 4 3 2 1=362 ,880 . p. 1 pages 1 à 3 et 6 permutations sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 3a</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">À partir des neuf chiffres significatifs (de 1 à 9), combien peut-on former de nombres naturels de <b>neuf</b> chiffres différents ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-3a">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-3a">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-3a"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$P_{9}=9!=362\,880$ nombres</div></div></div></div></div>
+          <div class="panel" id="s-kp-3a"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On range <strong>les 9 chiffres</strong>, sans répétition, dans un ordre : c’est une permutation de 9 objets.</div></li>
+          <li><div class="stp">$P_{9}=9!=9\times8\times7\times6\times5\times4\times3\times2\times1=362\,880$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-5" data-id="kp-5" data-search="de combien de façons différentes peut-on disposer quatre garçons et cinq filles pour une photographie de groupe, si les filles doivent s’asseoir côte à côte, les quatre garçons se tenant debout derrière elles ? 5! 4!=120 24=2 ,880 façons on place d’abord les 5 filles sur les 5 chaises : p 5 =5!=120 façons. puis les 4 garçons aux 4 places debout : p 4 =4!=24 façons. principe de multiplication : chaque rangée de filles se combine avec chaque rangée de garçons, donc 120 24=2 ,880 . p. 1 pages 1 à 3 et 6 permutations sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 5</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de façons différentes peut-on disposer quatre garçons et cinq filles pour une photographie de groupe, si les filles doivent s’asseoir côte à côte, les quatre garçons se tenant debout derrière elles ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-5">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-5">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-5"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$5!\times4!=120\times24=2\,880$ façons</div></div></div></div></div>
+          <div class="panel" id="s-kp-5"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On place d’abord les 5 filles sur les 5 chaises : $P_{5}=5!=120$ façons.</div></li>
+          <li><div class="stp">Puis les 4 garçons aux 4 places debout : $P_{4}=4!=24$ façons.</div></li>
+          <li><div class="stp"><strong>Principe de multiplication</strong> : chaque rangée de filles se combine avec chaque rangée de garçons, donc $120\times24=2\,880$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-ronde" data-id="kc-ronde" data-search="de combien de façons différentes 8 personnes peuvent-elles s’asseoir autour d’une table ronde ? (8-1)!=7!=5 ,040 façons sur un banc, ce serait 8!=40 ,320 façons. autour d’une table ronde, seule compte la position de chacun par rapport aux autres : faire tourner tout le monde d’une place ne change rien. chaque disposition est comptée 8 fois (8 rotations). 8! 8 =7!=5 ,040 . autre façon : on fixe la place d’une personne, puis on range les 7 autres : 7! . p. 3 pages 1 à 3 et 6 permutations sans répétition pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 1</span><span class="ex-tag">p. 3</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de façons différentes 8 personnes peuvent-elles s’asseoir autour d’une table ronde ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-ronde">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-ronde">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-ronde"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$(8-1)!=7!=5\,040$ façons</div></div></div></div></div>
+          <div class="panel" id="s-kc-ronde"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Sur un banc, ce serait $8!=40\,320$ façons.</div></li>
+          <li><div class="stp">Autour d’une table ronde, seule compte la position de chacun <strong>par rapport aux autres</strong> : faire tourner tout le monde d’une place ne change rien. Chaque disposition est comptée 8 fois (8 rotations).</div></li>
+          <li><div class="stp">$\dfrac{8!}{8}=7!=5\,040$. Autre façon : on fixe la place d’une personne, puis on range les 7 autres : $7!$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-4" data-id="kv-4" data-search="parmi les diverses permutations des lettres a, b, c, d, e et f, combien y en a-t-il qui commencent par ab ? p 4 =4!=24 les deux premières places sont imposées (a puis b) : il reste à ranger les 4 autres lettres c, d, e, f. p 4 =4!=24 . p. 6 pages 1 à 3 et 6 permutations sans répétition pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 4</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Parmi les diverses permutations des lettres a, b, c, d, e et f, combien y en a-t-il qui commencent par ab ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-4">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-4">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-4"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$P_{4}=4!=24$</div></div></div></div></div>
+          <div class="panel" id="s-kv-4"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Les deux premières places sont imposées (a puis b) : il reste à ranger les 4 autres lettres c, d, e, f.</div></li>
+          <li><div class="stp">$P_{4}=4!=24$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-permrep">
+      <div class="sec-head">
+        <span class="kick">Pages 3, 6 et 7</span>
+        <h2>Permutations avec répétitions</h2>
+        <p>Des objets identiques : $P_{n}^{n_{1},\dots,n_{r}}=\dfrac{n!}{n_{1}!\cdots n_{r}!}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kc-lille" data-id="kc-lille" data-search="combien de « mots » différents peut-on former en permutant les lettres du mot lille ? autrement dit, combien d’anagrammes ce mot possède-t-il ? p 5 3,1,1 = 5! 3! =20 anagrammes si les trois l étaient distincts ( l 1 il 2 l 3 e ), il y aurait 5!=120 mots. mais permuter les trois l entre eux ne change pas le mot : chaque mot est compté 3!=6 fois. 5! 3! ,1! ,1! = 120 6 =20 : c’est une permutation avec répétitions . p. 3 pages 3, 6 et 7 permutations avec répétitions pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème type</span><span class="ex-tag">p. 3</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de « mots » différents peut-on former en permutant les lettres du mot LILLE ? Autrement dit, combien d’anagrammes ce mot possède-t-il ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-lille">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-lille">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-lille"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$P_{5}^{3,1,1}=\dfrac{5!}{3!}=20$ anagrammes</div></div></div></div></div>
+          <div class="panel" id="s-kc-lille"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Si les trois L étaient distincts ($L_{1}IL_{2}L_{3}E$), il y aurait $5!=120$ mots.</div></li>
+          <li><div class="stp">Mais permuter les trois L entre eux ne change pas le mot : chaque mot est compté $3!=6$ fois.</div></li>
+          <li><div class="stp">$\dfrac{5!}{3!\,1!\,1!}=\dfrac{120}{6}=20$ : c’est une <strong>permutation avec répétitions</strong>.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-pav" data-id="kc-pav" data-search="combien de signaux différents, chaque signal étant constitué de 8 pavillons alignés verticalement, peut-on former à partir de 4 pavillons rouges indiscernables, 3 pavillons blancs indiscernables et 1 pavillon bleu ? p 8 4,3,1 = 8! 4! ,3! ,1! =280 signaux on range les 8 pavillons (tous utilisés), mais certains sont identiques : permutation avec répétitions. 8! 4! ,3! ,1! = 40 ,320 24 6 1 = 40 ,320 144 =280 . p. 3 pages 3, 6 et 7 permutations avec répétitions pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice</span><span class="ex-tag">p. 3</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de signaux différents, chaque signal étant constitué de 8 pavillons alignés verticalement, peut-on former à partir de 4 pavillons rouges indiscernables, 3 pavillons blancs indiscernables et 1 pavillon bleu ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-pav">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-pav">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-pav"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$P_{8}^{4,3,1}=\dfrac{8!}{4!\,3!\,1!}=280$ signaux</div></div></div></div></div>
+          <div class="panel" id="s-kc-pav"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On range les 8 pavillons (tous utilisés), mais certains sont <strong>identiques</strong> : permutation avec répétitions.</div></li>
+          <li><div class="stp">$\dfrac{8!}{4!\,3!\,1!}=\dfrac{40\,320}{24\times6\times1}=\dfrac{40\,320}{144}=280$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-2" data-id="kv-2" data-search="combien de mots différents peut-on former en permutant les lettres des mots paris, mons, bruxelles ? paris : 5!=120 mons : 4!=24 bruxelles : 9! 2! ,2! =90 ,720 paris : 5 lettres toutes différentes : p 5 =5!=120 . mons : 4 lettres différentes : p 4 =4!=24 . bruxelles : 9 lettres, avec deux e et deux l : permutation avec répétitions 9! 2! ,2! = 362 ,880 4 =90 ,720 . p. 6 pages 3, 6 et 7 permutations avec répétitions pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 2</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de mots différents peut-on former en permutant les lettres des mots PARIS, MONS, BRUXELLES ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-2">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-2">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-2"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>PARIS : $5!=120$ ; MONS : $4!=24$ ; BRUXELLES : $\dfrac{9!}{2!\,2!}=90\,720$</div></div></div></div></div>
+          <div class="panel" id="s-kv-2"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">PARIS : 5 lettres toutes différentes : $P_{5}=5!=120$.</div></li>
+          <li><div class="stp">MONS : 4 lettres différentes : $P_{4}=4!=24$.</div></li>
+          <li><div class="stp">BRUXELLES : 9 lettres, avec deux E et deux L : permutation avec répétitions $\dfrac{9!}{2!\,2!}=\dfrac{362\,880}{4}=90\,720$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-11" data-id="kv-11" data-search="chaque signal étant constitué de 6 pavillons alignés, combien de signaux différents peut-on former à l’aide de 4 pavillons rouges et 2 pavillons bleus ? 6! 4! ,2! =15 signaux on range 6 pavillons dont 4 identiques et 2 identiques : permutation avec répétitions. 6! 4! ,2! = 720 24 2 =15 . autre vue : on choisit les 2 places des pavillons bleus parmi 6, c 6 2 =15 . p. 7 pages 3, 6 et 7 permutations avec répétitions pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 11</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Chaque signal étant constitué de 6 pavillons alignés, combien de signaux différents peut-on former à l’aide de 4 pavillons rouges et 2 pavillons bleus ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-11">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-11">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-11"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$\dfrac{6!}{4!\,2!}=15$ signaux</div></div></div></div></div>
+          <div class="panel" id="s-kv-11"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On range 6 pavillons dont 4 identiques et 2 identiques : permutation avec répétitions.</div></li>
+          <li><div class="stp">$\dfrac{6!}{4!\,2!}=\dfrac{720}{24\times2}=15$. Autre vue : on choisit les 2 places des pavillons bleus parmi 6, $C_{6}^{2}=15$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-arr">
+      <div class="sec-head">
+        <span class="kick">Pages 1, 4, 6 et 7</span>
+        <h2>Arrangements sans répétition</h2>
+        <p>On choisit $k$ objets parmi $n$, l’ordre compte : $A_{n}^{k}=\dfrac{n!}{(n-k)!}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kp-3b" data-id="kp-3b" data-search="à partir des neuf chiffres significatifs, combien peut-on former de nombres naturels de cinq chiffres différents ? a 9 5 = 9! 4! =15 ,120 nombres on choisit 5 chiffres parmi 9, l’ordre compte , sans répétition : c’est un arrangement sans répétition . 9 choix pour le 1 er chiffre, 8 pour le 2 e , 7 , 6 , puis 5 pour le 5 e . a 9 5 =9 8 7 6 5= 9! (9-5)! =15 ,120 . p. 1 pages 1, 4, 6 et 7 arrangements sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 3b</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">À partir des neuf chiffres significatifs, combien peut-on former de nombres naturels de <b>cinq</b> chiffres différents ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-3b">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-3b">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-3b"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$A_{9}^{5}=\dfrac{9!}{4!}=15\,120$ nombres</div></div></div></div></div>
+          <div class="panel" id="s-kp-3b"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On choisit 5 chiffres parmi 9, <strong>l’ordre compte</strong>, sans répétition : c’est un <strong>arrangement sans répétition</strong>.</div></li>
+          <li><div class="stp">$9$ choix pour le 1<sup>er</sup> chiffre, $8$ pour le 2<sup>e</sup>, $7$, $6$, puis $5$ pour le 5<sup>e</sup>.</div></li>
+          <li><div class="stp">$A_{9}^{5}=9\times8\times7\times6\times5=\dfrac{9!}{(9-5)!}=15\,120$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-4" data-id="kp-4" data-search="combien de paris différents pouvez-vous faire pour un tiercé lorsqu’il y a quinze chevaux partants ? a 15 3 =15 14 13=2 ,730 paris un tiercé désigne le 1 er , le 2 e et le 3 e : l’ordre compte , et un cheval ne peut pas occuper deux places. arrangement sans répétition de 3 chevaux parmi 15 : a 15 3 = 15! 12! =15 14 13=2 ,730 . p. 1 pages 1, 4, 6 et 7 arrangements sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 4</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de paris différents pouvez-vous faire pour un tiercé lorsqu’il y a quinze chevaux partants ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-4">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-4">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-4"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$A_{15}^{3}=15\times14\times13=2\,730$ paris</div></div></div></div></div>
+          <div class="panel" id="s-kp-4"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Un tiercé désigne le 1<sup>er</sup>, le 2<sup>e</sup> et le 3<sup>e</sup> : <strong>l’ordre compte</strong>, et un cheval ne peut pas occuper deux places.</div></li>
+          <li><div class="stp">Arrangement sans répétition de 3 chevaux parmi 15 : $A_{15}^{3}=\dfrac{15!}{12!}=15\times14\times13=2\,730$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-7" data-id="kp-7" data-search="un drapeau tricolore est composé de trois bandes rectangulaires et parallèles. vous avez sept coupons de tissu de couleurs différentes. combien de drapeaux différents pouvez-vous créer ? a 7 3 =7 6 5=210 drapeaux tricolore : 3 couleurs différentes (pas de répétition) l’ordre des bandes compte (bleu-blanc-rouge rouge-blanc-bleu). arrangement sans répétition de 3 couleurs parmi 7 : a 7 3 = 7! 4! =7 6 5=210 . p. 1 pages 1, 4, 6 et 7 arrangements sans répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 7</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Un drapeau tricolore est composé de trois bandes rectangulaires et parallèles. Vous avez sept coupons de tissu de couleurs différentes. Combien de drapeaux différents pouvez-vous créer ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-7">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-7">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-7"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$A_{7}^{3}=7\times6\times5=210$ drapeaux</div></div></div></div></div>
+          <div class="panel" id="s-kp-7"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Tricolore : 3 couleurs <strong>différentes</strong> (pas de répétition) ; l’ordre des bandes compte (bleu-blanc-rouge $\neq$ rouge-blanc-bleu).</div></li>
+          <li><div class="stp">Arrangement sans répétition de 3 couleurs parmi 7 : $A_{7}^{3}=\dfrac{7!}{4!}=7\times6\times5=210$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-mots" data-id="kc-mots" data-search="calculez le nombre de mots de quatre lettres différentes que l’on peut former à partir des lettres a, b, c, d, e et f. a 6 4 =6 5 4 3=360 mots l’ordre compte (abcd dcba), lettres différentes : arrangement sans répétition de 4 parmi 6. a 6 4 = 6! 2! = 720 2 =360 . p. 4 pages 1, 4, 6 et 7 arrangements sans répétition pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 1</span><span class="ex-tag">p. 4</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez le nombre de mots de quatre lettres <b>différentes</b> que l’on peut former à partir des lettres a, b, c, d, e et f.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-mots">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-mots">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-mots"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$A_{6}^{4}=6\times5\times4\times3=360$ mots</div></div></div></div></div>
+          <div class="panel" id="s-kc-mots"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">L’ordre compte (abcd $\neq$ dcba), lettres différentes : <strong>arrangement sans répétition</strong> de 4 parmi 6.</div></li>
+          <li><div class="stp">$A_{6}^{4}=\dfrac{6!}{2!}=\dfrac{720}{2}=360$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-1" data-id="kv-1" data-search="de combien de façons peut-on former une équipe de basket-ball (5 joueurs) dans une classe de 10 élèves, a) si l’on tient compte de la place de chaque joueur dans l’équipe ? b) si l’on n’en tient pas compte ? a) a 10 5 =30 ,240 b) c 10 5 =252 a) les places comptent : l’ordre compte, sans répétition : a 10 5 =10 9 8 7 6=30 ,240 . b) on choisit seulement 5 élèves : c 10 5 = a 10 5 5! = 30 ,240 120 =252 . on divise par 5!=120 : c’est le nombre de façons de répartir les 5 places entre les 5 joueurs choisis. p. 6 pages 1, 4, 6 et 7 arrangements sans répétition pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 1</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de façons peut-on former une équipe de basket-ball (5 joueurs) dans une classe de 10 élèves, <b>a)</b> si l’on tient compte de la place de chaque joueur dans l’équipe ? <b>b)</b> si l’on n’en tient pas compte ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-1">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-1">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-1"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $A_{10}^{5}=30\,240$ &nbsp; <b>b)</b> $C_{10}^{5}=252$</div></div></div></div></div>
+          <div class="panel" id="s-kv-1"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> Les places comptent : l’ordre compte, sans répétition : $A_{10}^{5}=10\times9\times8\times7\times6=30\,240$.</div></li>
+          <li><div class="stp"><b>b)</b> On choisit seulement 5 élèves : $C_{10}^{5}=\dfrac{A_{10}^{5}}{5!}=\dfrac{30\,240}{120}=252$.</div></li>
+          <li><div class="stp">On divise par $5!=120$ : c’est le nombre de façons de répartir les 5 places entre les 5 joueurs choisis.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-3" data-id="kv-3" data-search="sans répétition, a) combien de nombres de trois chiffres peut-on former à l’aide des six chiffres 2, 3, 5, 6, 7 et 9 ? combien de ces nombres sont b) inférieurs à 400 ? c) pairs ? d) impairs ? e) multiples de 5 ? a) 120 b) 40 c) 40 d) 80 e) 20 a) a 6 3 =6 5 4=120 . b) inférieur à 400 : le chiffre des centaines est 2 ou 3 ( 2 choix), puis 5 et 4 choix : 2 5 4=40 . c) pair : on commence par la contrainte , le chiffre des unités est 2 ou 6 ( 2 choix) puis 5 choix pour les centaines et 4 pour les dizaines : 2 5 4=40 . d) impairs : tous les autres, 120-40=80 (ou 4 5 4=80 ). e) multiple de 5 : se termine par 5 (pas de 0 disponible) : 1 5 4=20 . astuce : on place toujours d’abord le chiffre soumis à une contrainte. p. 6 pages 1, 4, 6 et 7 arrangements sans répétition pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 3</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Sans répétition, <b>a)</b> combien de nombres de trois chiffres peut-on former à l’aide des six chiffres 2, 3, 5, 6, 7 et 9 ? Combien de ces nombres sont <b>b)</b> inférieurs à 400 ? <b>c)</b> pairs ? <b>d)</b> impairs ? <b>e)</b> multiples de 5 ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-3">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-3">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-3"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $120$ &nbsp; <b>b)</b> $40$ &nbsp; <b>c)</b> $40$ &nbsp; <b>d)</b> $80$ &nbsp; <b>e)</b> $20$</div></div></div></div></div>
+          <div class="panel" id="s-kv-3"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> $A_{6}^{3}=6\times5\times4=120$.</div></li>
+          <li><div class="stp"><b>b)</b> Inférieur à 400 : le chiffre des centaines est $2$ ou $3$ ($2$ choix), puis $5$ et $4$ choix : $2\times5\times4=40$.</div></li>
+          <li><div class="stp"><b>c)</b> Pair : on commence par la <strong>contrainte</strong>, le chiffre des unités est $2$ ou $6$ ($2$ choix) ; puis $5$ choix pour les centaines et $4$ pour les dizaines : $2\times5\times4=40$.</div></li>
+          <li><div class="stp"><b>d)</b> Impairs : tous les autres, $120-40=80$ (ou $4\times5\times4=80$).</div></li>
+          <li><div class="stp"><b>e)</b> Multiple de 5 : se termine par $5$ (pas de $0$ disponible) : $1\times5\times4=20$.</div></li>
+          <li><div class="stp">Astuce : on place toujours d’abord le chiffre soumis à une contrainte.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-8" data-id="kv-8" data-search="de combien de manières peut-on tirer l’une après l’autre (l’ordre compte) trois cartes d’un jeu de 52 cartes a) si chaque carte est remise dans le jeu avant de tirer la suivante ? b) si l’on ne remet pas les cartes ? a) 52 3 =140 ,608 b) a 52 3 =132 ,600 a) avec remise : une même carte peut revenir, arrangement avec répétition : a 52 ,3 =52 3 =140 ,608 . b) sans remise : arrangement sans répétition : a 52 3 =52 51 50=132 ,600 . p. 7 pages 1, 4, 6 et 7 arrangements sans répétition pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 8</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de manières peut-on tirer l’une après l’autre (l’ordre compte) trois cartes d’un jeu de 52 cartes <b>a)</b> si chaque carte est remise dans le jeu avant de tirer la suivante ? <b>b)</b> si l’on ne remet pas les cartes ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-8">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-8">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-8"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $52^{3}=140\,608$ &nbsp; <b>b)</b> $A_{52}^{3}=132\,600$</div></div></div></div></div>
+          <div class="panel" id="s-kv-8"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> Avec remise : une même carte peut revenir, <strong>arrangement avec répétition</strong> : $\overline{A}_{52}^{\,3}=52^{3}=140\,608$.</div></li>
+          <li><div class="stp"><b>b)</b> Sans remise : <strong>arrangement sans répétition</strong> : $A_{52}^{3}=52\times51\times50=132\,600$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-arrrep">
+      <div class="sec-head">
+        <span class="kick">Pages 1, 5 et 8</span>
+        <h2>Arrangements avec répétition</h2>
+        <p>L’ordre compte et on peut reprendre le même objet : $\overline{A}_{n}^{\,k}=n^{k}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kp-6" data-id="kp-6" data-search="combien de combinaisons sont possibles pour un coffre-fort, sachant qu’elles doivent comporter quatre lettres ? a 26 ,4 =26 4 =456 ,976 combinaisons l’ordre compte-t-il ? y a-t-il des répétitions ? l’ordre compte (abcd dcba) et une lettre peut se répéter (aaaa est permis). c’est un arrangement avec répétition : 26 choix pour chacune des 4 lettres. 26 26 26 26=26 4 =456 ,976 . (le mot « combinaison » du coffre-fort est trompeur : ce n’est pas une combinaison au sens mathématique, puisque l’ordre compte.) p. 1 pages 1, 5 et 8 arrangements avec répétition page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 6</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de combinaisons sont possibles pour un coffre-fort, sachant qu’elles doivent comporter quatre lettres ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-6">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-6">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-6"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$\overline{A}_{26}^{\,4}=26^{4}=456\,976$ combinaisons</div></div></div></div></div>
+          <div class="panel" id="s-kp-6"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><strong>L’ordre compte-t-il ? Y a-t-il des répétitions ?</strong> L’ordre compte (ABCD $\neq$ DCBA) et une lettre <strong>peut se répéter</strong> (AAAA est permis).</div></li>
+          <li><div class="stp">C’est un <strong>arrangement avec répétition</strong> : $26$ choix pour chacune des 4 lettres.</div></li>
+          <li><div class="stp">$26\times26\times26\times26=26^{4}=456\,976$. (Le mot « combinaison » du coffre-fort est trompeur : ce n’est pas une combinaison au sens mathématique, puisque l’ordre compte.)</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-chiff" data-id="kc-chiff" data-search="combien y a-t-il de nombres naturels formés de quatre chiffres non nuls ? a 9 ,4 =9 4 =6 ,561 nombres chiffres non nuls : 1 à 9 , donc 9 possibilités par position les chiffres peuvent se répéter (1111 est permis) et l’ordre compte. arrangement avec répétition : 9 9 9 9=9 4 =6 ,561 . p. 5 pages 1, 5 et 8 arrangements avec répétition pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 1</span><span class="ex-tag">p. 5</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien y a-t-il de nombres naturels formés de quatre chiffres non nuls ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-chiff">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-chiff">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-chiff"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$\overline{A}_{9}^{\,4}=9^{4}=6\,561$ nombres</div></div></div></div></div>
+          <div class="panel" id="s-kc-chiff"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Chiffres non nuls : $1$ à $9$, donc $9$ possibilités par position ; les chiffres <strong>peuvent se répéter</strong> (1111 est permis) et l’ordre compte.</div></li>
+          <li><div class="stp"><strong>Arrangement avec répétition</strong> : $9\times9\times9\times9=9^{4}=6\,561$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-17" data-id="kv-17" data-search="combien de mots de 5 lettres peut-on écrire en utilisant uniquement les lettres a, b, c et d ? 4 5 =1 ,024 mots ordre important, répétitions permises (5 lettres avec seulement 4 disponibles) : arrangement avec répétition. a 4 ,5 =4 5 =1 ,024 . ici k=5&gt;n=4 : c’est possible uniquement avec répétition. p. 8 pages 1, 5 et 8 arrangements avec répétition pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 17</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de mots de 5 lettres peut-on écrire en utilisant uniquement les lettres a, b, c et d ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-17">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-17">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-17"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$4^{5}=1\,024$ mots</div></div></div></div></div>
+          <div class="panel" id="s-kv-17"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Ordre important, répétitions permises (5 lettres avec seulement 4 disponibles) : arrangement avec répétition.</div></li>
+          <li><div class="stp">$\overline{A}_{4}^{\,5}=4^{5}=1\,024$. Ici $k=5>n=4$ : c’est possible uniquement <strong>avec</strong> répétition.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-18" data-id="kv-18" data-search="les signes morse sont le point (•) et la barre (–). combien de lettres peut-on former en utilisant un seul signe ? 2 signes ? 3, 4, 5 signes ? en conclure la nécessité d’utiliser jusqu’à 4 signes pour représenter toutes les lettres de l’alphabet. 2 , 4 , 8 , 16 , 32 avec au plus 3 signes : 14 26 avec au plus 4 signes : 30 26 avec k signes, chacun valant • ou – : a 2 ,k =2 k codes. donc 2 , 4 , 8 , 16 , 32 . avec 1 à 3 signes : 2+4+8=14 codes, insuffisant pour 26 lettres. avec 1 à 4 signes : 2+4+8+16=30 26 : il faut donc aller jusqu’à 4 signes . p. 8 pages 1, 5 et 8 arrangements avec répétition pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 18</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Les signes morse sont le point (•) et la barre (–). Combien de lettres peut-on former en utilisant un seul signe ? 2 signes ? 3, 4, 5 signes ? En conclure la nécessité d’utiliser jusqu’à 4 signes pour représenter toutes les lettres de l’alphabet.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-18">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-18">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-18"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$2$, $4$, $8$, $16$, $32$ ; avec au plus 3 signes : $14\lt 26$ ; avec au plus 4 signes : $30\geq26$</div></div></div></div></div>
+          <div class="panel" id="s-kv-18"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Avec $k$ signes, chacun valant • ou – : $\overline{A}_{2}^{\,k}=2^{k}$ codes. Donc $2$, $4$, $8$, $16$, $32$.</div></li>
+          <li><div class="stp">Avec 1 à 3 signes : $2+4+8=14$ codes, insuffisant pour 26 lettres.</div></li>
+          <li><div class="stp">Avec 1 à 4 signes : $2+4+8+16=30\geq26$ : il faut donc aller <strong>jusqu’à 4 signes</strong>.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-comb">
+      <div class="sec-head">
+        <span class="kick">Pages 1 et 6 à 8</span>
+        <h2>Combinaisons</h2>
+        <p>Un groupe, sans ordre : $C_{n}^{k}=\dfrac{n!}{(n-k)!\,k!}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kp-9" data-id="kp-9" data-search="vous êtes six et vous recevez deux entrées gratuites pour une séance de cinéma. de combien de façons différentes pouvez-vous attribuer ces deux cartes ? c 6 2 = 6! 4! ,2! =15 façons l’ordre compte-t-il ? y a-t-il des répétitions ? les deux entrées sont identiques : l’ ordre ne compte pas une personne ne reçoit pas deux entrées : pas de répétition. on choisit 2 personnes parmi 6 : combinaison c 6 2 = a 6 2 2! = 6 5 2 =15 . si l’ordre comptait (deux places différentes), on aurait a 6 2 =30 : on divise par 2! car (anne, ben) et (ben, anne) donnent la même attribution. p. 1 pages 1 et 6 à 8 combinaisons page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 9</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Vous êtes six et vous recevez deux entrées gratuites pour une séance de cinéma. De combien de façons différentes pouvez-vous attribuer ces deux cartes ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-9">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-9">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-9"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{6}^{2}=\dfrac{6!}{4!\,2!}=15$ façons</div></div></div></div></div>
+          <div class="panel" id="s-kp-9"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><strong>L’ordre compte-t-il ? Y a-t-il des répétitions ?</strong> Les deux entrées sont identiques : l’<strong>ordre ne compte pas</strong> ; une personne ne reçoit pas deux entrées : pas de répétition.</div></li>
+          <li><div class="stp">On choisit 2 personnes parmi 6 : <strong>combinaison</strong> $C_{6}^{2}=\dfrac{A_{6}^{2}}{2!}=\dfrac{6\times5}{2}=15$.</div></li>
+          <li><div class="stp">Si l’ordre comptait (deux places différentes), on aurait $A_{6}^{2}=30$ : on divise par $2!$ car (Anne, Ben) et (Ben, Anne) donnent la même attribution.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kp-10" data-id="kp-10" data-search="un signe braille est constitué par un, deux, trois, quatre, cinq ou six points en relief disposés sur une grille de 3 2 emplacements. combien de signes peut-on former ? c 6 1 +c 6 2 + +c 6 6 =2 6 -1=63 signes un signe = un ensemble d’emplacements en relief parmi 6 : l’ordre ne compte pas, ce sont des combinaisons. c 6 1 +c 6 2 +c 6 3 +c 6 4 +c 6 5 +c 6 6 =6+15+20+15+6+1=63 . autre raisonnement : chaque emplacement est en relief ou non : 2 6 =64 grilles, moins la grille vide (zéro point) : 64-1=63 . p. 1 pages 1 et 6 à 8 combinaisons page 1 problèmes introductifs analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Problème 10</span><span class="ex-tag">p. 1</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Un signe braille est constitué par un, deux, trois, quatre, cinq ou six points en relief disposés sur une grille de $3\times2$ emplacements. Combien de signes peut-on former ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kp-10">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kp-10">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kp-10"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{6}^{1}+C_{6}^{2}+\dots+C_{6}^{6}=2^{6}-1=63$ signes</div></div></div></div></div>
+          <div class="panel" id="s-kp-10"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Un signe = un <strong>ensemble</strong> d’emplacements en relief parmi 6 : l’ordre ne compte pas, ce sont des combinaisons.</div></li>
+          <li><div class="stp">$C_{6}^{1}+C_{6}^{2}+C_{6}^{3}+C_{6}^{4}+C_{6}^{5}+C_{6}^{6}=6+15+20+15+6+1=63$.</div></li>
+          <li><div class="stp">Autre raisonnement : chaque emplacement est en relief ou non : $2^{6}=64$ grilles, moins la grille vide (zéro point) : $64-1=63$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-main" data-id="kc-main" data-search="de combien de façons peut-on constituer une main de 5 cartes extraites d’un jeu de 52 cartes ? c 52 5 = 52! 47! ,5! =2 ,598 ,960 mains dans une main, l’ ordre ne compte pas et une carte n’apparaît qu’une fois : combinaison de 5 parmi 52. c 52 5 = a 52 5 5! = 52 51 50 49 48 120 = 311 ,875 ,200 120 =2 ,598 ,960 . p. 6 pages 1 et 6 à 8 combinaisons pages 2 à 6 exemples et exercices du cours analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 1</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de façons peut-on constituer une main de 5 cartes extraites d’un jeu de 52 cartes ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-main">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-main">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-main"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{52}^{5}=\dfrac{52!}{47!\,5!}=2\,598\,960$ mains</div></div></div></div></div>
+          <div class="panel" id="s-kc-main"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Dans une main, l’<strong>ordre ne compte pas</strong> et une carte n’apparaît qu’une fois : combinaison de 5 parmi 52.</div></li>
+          <li><div class="stp">$C_{52}^{5}=\dfrac{A_{52}^{5}}{5!}=\dfrac{52\times51\times50\times49\times48}{120}=\dfrac{311\,875\,200}{120}=2\,598\,960$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-5" data-id="kv-5" data-search="combien y a-t-il de nombres formés de 3 chiffres pairs différents (0 exclu) et de 2 chiffres impairs différents ? c 4 3 c 5 2 5!=4 10 120=4 ,800 choix des 3 chiffres pairs parmi 2,4,6,8 : c 4 3 =4 . choix des 2 chiffres impairs parmi 1,3,5,7,9 : c 5 2 =10 . on range ensuite les 5 chiffres choisis (tous différents) : 5!=120 ordres. principe de multiplication : 4 10 120=4 ,800 nombres de 5 chiffres. p. 6 pages 1 et 6 à 8 combinaisons pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 5</span><span class="ex-tag">p. 6</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien y a-t-il de nombres formés de 3 chiffres pairs différents (0 exclu) et de 2 chiffres impairs différents ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-5">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-5">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-5"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{4}^{3}\times C_{5}^{2}\times5!=4\times10\times120=4\,800$</div></div></div></div></div>
+          <div class="panel" id="s-kv-5"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Choix des 3 chiffres pairs parmi $\{2,4,6,8\}$ : $C_{4}^{3}=4$.</div></li>
+          <li><div class="stp">Choix des 2 chiffres impairs parmi $\{1,3,5,7,9\}$ : $C_{5}^{2}=10$.</div></li>
+          <li><div class="stp">On range ensuite les 5 chiffres choisis (tous différents) : $5!=120$ ordres.</div></li>
+          <li><div class="stp">Principe de multiplication : $4\times10\times120=4\,800$ nombres de 5 chiffres.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-6" data-id="kv-6" data-search="de combien de façons peut-on noircir trois cases d’un tableau de 3 lignes et 4 colonnes, sachant que deux cases noircies ne peuvent jamais être dans la même ligne ni dans la même colonne ? même question pour un rectangle m n et p cases noircies ( p m et p n ). 24 façons en général c m p a n p ( m lignes, n colonnes) 3 cases dans 3 lignes différentes : chaque ligne contient exactement une case noire. on choisit la colonne de la case de la ligne 1 ( 4 choix), puis celle de la ligne 2 ( 3 choix, une autre colonne), puis celle de la ligne 3 ( 2 choix) : a 4 3 =24 . cas général : on choisit les p lignes utilisées, sans ordre : c m p puis on attribue à ces lignes, de haut en bas, p colonnes différentes, avec ordre : a n p . total : c m p a n p . vérification : m=3 , n=4 , p=3 donne 1 24=24 . ✓ (en raisonnant d’abord sur les colonnes : c n p a m p , même résultat.) p. 7 pages 1 et 6 à 8 combinaisons pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 6</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de façons peut-on noircir trois cases d’un tableau de 3 lignes et 4 colonnes, sachant que deux cases noircies ne peuvent jamais être dans la même ligne ni dans la même colonne ? Même question pour un rectangle $m\times n$ et $p$ cases noircies ($p\leq m$ et $p\leq n$).</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-6">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-6">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-6"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$24$ façons ; en général $C_{m}^{p}\cdot A_{n}^{p}$ ($m$ lignes, $n$ colonnes)</div></div></div></div></div>
+          <div class="panel" id="s-kv-6"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">3 cases dans 3 lignes différentes : chaque ligne contient exactement une case noire.</div></li>
+          <li><div class="stp">On choisit la colonne de la case de la ligne 1 ($4$ choix), puis celle de la ligne 2 ($3$ choix, une autre colonne), puis celle de la ligne 3 ($2$ choix) : $A_{4}^{3}=24$.</div></li>
+          <li><div class="stp">Cas général : on choisit les $p$ lignes utilisées, sans ordre : $C_{m}^{p}$ ; puis on attribue à ces lignes, de haut en bas, $p$ colonnes différentes, avec ordre : $A_{n}^{p}$.</div></li>
+          <li><div class="stp">Total : $C_{m}^{p}\cdot A_{n}^{p}$. Vérification : $m=3$, $n=4$, $p=3$ donne $1\times24=24$. ✓ (En raisonnant d’abord sur les colonnes : $C_{n}^{p}\cdot A_{m}^{p}$, même résultat.)</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-7" data-id="kv-7" data-search="une association de 20 membres (12 hommes et 8 femmes) forme un comité de 5 personnes comprenant au moins 2 hommes et 2 femmes. de combien de façons si a) chaque membre accepte ? b) deux des hommes refusent ? c) m. x et mme y refusent de siéger ensemble ? a) 9 ,856 b) 5 ,880 c) 9 ,240 au moins 2 h et 2 f sur 5 personnes : soit 3 h + 2 f , soit 2 h + 3 f . on additionne les deux cas (ils sont incompatibles). a) c 12 3 c 8 2 +c 12 2 c 8 3 =220 28+66 56=6 ,160+3 ,696=9 ,856 . b) il reste 10 hommes : c 10 3 c 8 2 +c 10 2 c 8 3 =120 28+45 56=3 ,360+2 ,520=5 ,880 . c) on compte les comités contenant x et y et on les retire. avec x et y, il faut 3 autres personnes parmi 11 h et 7 f : 2 h + 1 f ou 1 h + 2 f, soit c 11 2 7+11 c 7 2 =385+231=616 . 9 ,856-616=9 ,240 . méthode du complémentaire : souvent plus simple que de compter directement. p. 7 pages 1 et 6 à 8 combinaisons pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 7</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Une association de 20 membres (12 hommes et 8 femmes) forme un comité de 5 personnes comprenant au moins 2 hommes et 2 femmes. De combien de façons si <b>a)</b> chaque membre accepte ? <b>b)</b> deux des hommes refusent ? <b>c)</b> M. X et Mme Y refusent de siéger ensemble ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-7">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-7">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-7"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $9\,856$ &nbsp; <b>b)</b> $5\,880$ &nbsp; <b>c)</b> $9\,240$</div></div></div></div></div>
+          <div class="panel" id="s-kv-7"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Au moins 2 H et 2 F sur 5 personnes : soit <strong>3 H + 2 F</strong>, soit <strong>2 H + 3 F</strong>. On additionne les deux cas (ils sont incompatibles).</div></li>
+          <li><div class="stp"><b>a)</b> $C_{12}^{3}C_{8}^{2}+C_{12}^{2}C_{8}^{3}=220\times28+66\times56=6\,160+3\,696=9\,856$.</div></li>
+          <li><div class="stp"><b>b)</b> Il reste 10 hommes : $C_{10}^{3}C_{8}^{2}+C_{10}^{2}C_{8}^{3}=120\times28+45\times56=3\,360+2\,520=5\,880$.</div></li>
+          <li><div class="stp"><b>c)</b> On compte les comités <strong>contenant X et Y</strong> et on les retire. Avec X et Y, il faut 3 autres personnes parmi 11 H et 7 F : 2 H + 1 F ou 1 H + 2 F, soit $C_{11}^{2}\cdot7+11\cdot C_{7}^{2}=385+231=616$.</div></li>
+          <li><div class="stp">$9\,856-616=9\,240$. Méthode du <strong>complémentaire</strong> : souvent plus simple que de compter directement.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-9" data-id="kv-9" data-search="combien de comités de 3 personnes peut-on former à partir de 8 personnes ? c 8 3 =56 un comité est un groupe : l’ordre ne compte pas, combinaison. c 8 3 = 8 7 6 3! = 336 6 =56 . p. 7 pages 1 et 6 à 8 combinaisons pages 6 et 7 exercices variés 1 à 10 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 9</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Combien de comités de 3 personnes peut-on former à partir de 8 personnes ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-9">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-9">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-9"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{8}^{3}=56$</div></div></div></div></div>
+          <div class="panel" id="s-kv-9"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Un comité est un groupe : l’ordre ne compte pas, combinaison.</div></li>
+          <li><div class="stp">$C_{8}^{3}=\dfrac{8\times7\times6}{3!}=\dfrac{336}{6}=56$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-12" data-id="kv-12" data-search="à l’oral d’un examen, un étudiant doit répondre à 8 questions sur un total de 10. combien de choix possibles y a-t-il a) sans contrainte ? b) s’il doit répondre aux 3 premières questions ? c) s’il doit répondre à au moins 4 des 5 premières questions ? a) 45 b) 21 c) 35 a) c 10 8 =c 10 2 =45 (choisir 8 questions revient à en écarter 2). b) les 3 premières sont imposées : il reste 5 questions à choisir parmi les 7 autres : c 7 5 =21 . c) exactement 4 des 5 premières : c 5 4 c 5 4 =5 5=25 (4 dans le 1 er groupe, les 4 autres parmi les 5 dernières). les 5 premières : c 5 5 c 5 3 =1 10=10 . total : 25+10=35 . p. 7 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 12</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">À l’oral d’un examen, un étudiant doit répondre à 8 questions sur un total de 10. Combien de choix possibles y a-t-il <b>a)</b> sans contrainte ? <b>b)</b> s’il doit répondre aux 3 premières questions ? <b>c)</b> s’il doit répondre à au moins 4 des 5 premières questions ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-12">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-12">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-12"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $45$ &nbsp; <b>b)</b> $21$ &nbsp; <b>c)</b> $35$</div></div></div></div></div>
+          <div class="panel" id="s-kv-12"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> $C_{10}^{8}=C_{10}^{2}=45$ (choisir 8 questions revient à en écarter 2).</div></li>
+          <li><div class="stp"><b>b)</b> Les 3 premières sont imposées : il reste 5 questions à choisir parmi les 7 autres : $C_{7}^{5}=21$.</div></li>
+          <li><div class="stp"><b>c)</b> Exactement 4 des 5 premières : $C_{5}^{4}\cdot C_{5}^{4}=5\times5=25$ (4 dans le 1<sup>er</sup> groupe, les 4 autres parmi les 5 dernières).</div></li>
+          <li><div class="stp">Les 5 premières : $C_{5}^{5}\cdot C_{5}^{3}=1\times10=10$. Total : $25+10=35$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-13" data-id="kv-13" data-search="quel est le nombre de sous-ensembles d’un ensemble de 5 éléments ? 2 5 =32 sous-ensembles on additionne les sous-ensembles de 0, 1, …, 5 éléments : c 5 0 +c 5 1 +c 5 2 +c 5 3 +c 5 4 +c 5 5 =1+5+10+10+5+1=32 . ou : chaque élément est dans le sous-ensemble ou non : 2 5 =32 (l’ensemble vide et l’ensemble lui-même sont comptés). en général, un ensemble de n éléments a 2 n sous-ensembles : c’est la somme d’une ligne du triangle de pascal. p. 7 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 13</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Quel est le nombre de sous-ensembles d’un ensemble de 5 éléments ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-13">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-13">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-13"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$2^{5}=32$ sous-ensembles</div></div></div></div></div>
+          <div class="panel" id="s-kv-13"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On additionne les sous-ensembles de 0, 1, …, 5 éléments : $C_{5}^{0}+C_{5}^{1}+C_{5}^{2}+C_{5}^{3}+C_{5}^{4}+C_{5}^{5}=1+5+10+10+5+1=32$.</div></li>
+          <li><div class="stp">Ou : chaque élément est dans le sous-ensemble ou non : $2^{5}=32$ (l’ensemble vide et l’ensemble lui-même sont comptés).</div></li>
+          <li><div class="stp">En général, un ensemble de $n$ éléments a $2^{n}$ sous-ensembles : c’est la somme d’une ligne du triangle de Pascal.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-14" data-id="kv-14" data-search="quel est le nombre de diagonales d’un carré ? d’un pentagone ? d’un hexagone ? … d’un n -gone ? 2 , 5 , 9 , … c n 2 -n= n(n-3) 2 deux sommets quelconques déterminent un segment : c n 2 = n(n-1) 2 segments. parmi eux, n sont des côtés les autres sont des diagonales : n(n-1) 2 -n= n(n-3) 2 . carré : 4 1 2 =2 pentagone : 5 2 2 =5 hexagone : 6 3 2 =9 . p. 7 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 14</span><span class="ex-tag">p. 7</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Quel est le nombre de diagonales d’un carré ? d’un pentagone ? d’un hexagone ? … d’un $n$-gone ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-14">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-14">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-14"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$2$, $5$, $9$, … $C_{n}^{2}-n=\dfrac{n(n-3)}{2}$</div></div></div></div></div>
+          <div class="panel" id="s-kv-14"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Deux sommets quelconques déterminent un segment : $C_{n}^{2}=\dfrac{n(n-1)}{2}$ segments.</div></li>
+          <li><div class="stp">Parmi eux, $n$ sont des <strong>côtés</strong> ; les autres sont des diagonales : $\dfrac{n(n-1)}{2}-n=\dfrac{n(n-3)}{2}$.</div></li>
+          <li><div class="stp">Carré : $\dfrac{4\cdot1}{2}=2$ ; pentagone : $\dfrac{5\cdot2}{2}=5$ ; hexagone : $\dfrac{6\cdot3}{2}=9$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-15" data-id="kv-15" data-search="on donne, dans un plan, 7 points dont 3 quelconques ne sont pas colinéaires. a) combien de droites ces 7 points déterminent-ils 2 à 2 ? b) combien y a-t-il de triangles ayant 3 de ces 7 points comme sommets ? a) c 7 2 =21 b) c 7 3 =35 a) une droite = 2 points, sans ordre : c 7 2 =21 (aucune droite ne contient 3 points, donc pas de doublon). b) un triangle = 3 points non alignés, sans ordre : c 7 3 =35 . p. 8 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 15</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">On donne, dans un plan, 7 points dont 3 quelconques ne sont pas colinéaires. <b>a)</b> Combien de droites ces 7 points déterminent-ils 2 à 2 ? <b>b)</b> Combien y a-t-il de triangles ayant 3 de ces 7 points comme sommets ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-15">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-15">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-15"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $C_{7}^{2}=21$ &nbsp; <b>b)</b> $C_{7}^{3}=35$</div></div></div></div></div>
+          <div class="panel" id="s-kv-15"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> Une droite = 2 points, sans ordre : $C_{7}^{2}=21$ (aucune droite ne contient 3 points, donc pas de doublon).</div></li>
+          <li><div class="stp"><b>b)</b> Un triangle = 3 points non alignés, sans ordre : $C_{7}^{3}=35$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-16" data-id="kv-16" data-search="le professeur de gymnastique forme une équipe de 5 joueurs en prenant 3 joueurs parmi les 15 élèves d’une classe et 2 joueurs parmi les 12 élèves d’une autre classe. de combien de manières peut-il former son équipe ? c 15 3 c 12 2 =455 66=30 ,030 premier groupe : c 15 3 = 15 14 13 6 =455 . second groupe : c 12 2 = 12 11 2 =66 . les deux choix sont indépendants : 455 66=30 ,030 . p. 8 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 16</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Le professeur de gymnastique forme une équipe de 5 joueurs en prenant 3 joueurs parmi les 15 élèves d’une classe et 2 joueurs parmi les 12 élèves d’une autre classe. De combien de manières peut-il former son équipe ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-16">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-16">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-16"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{15}^{3}\times C_{12}^{2}=455\times66=30\,030$</div></div></div></div></div>
+          <div class="panel" id="s-kv-16"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Premier groupe : $C_{15}^{3}=\dfrac{15\times14\times13}{6}=455$.</div></li>
+          <li><div class="stp">Second groupe : $C_{12}^{2}=\dfrac{12\times11}{2}=66$.</div></li>
+          <li><div class="stp">Les deux choix sont indépendants : $455\times66=30\,030$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kv-20" data-id="kv-20" data-search="de combien de manières peut-on distribuer 32 cartes parmi 4 joueurs de manière que chaque joueur ait 8 cartes ? c 32 8 c 24 8 c 16 8 c 8 8 = 32! (8!) 4 9 , 96 10 16 le 1 er joueur reçoit 8 cartes parmi 32 : c 32 8 =10 ,518 ,300 . le 2 e : 8 parmi les 24 restantes : c 24 8 =735 ,471 . le 3 e : c 16 8 =12 ,870 . le 4 e prend les 8 dernières : c 8 8 =1 . total : 10 ,518 ,300 735 ,471 12 ,870 1= 32! 8! ,8! ,8! ,8! 9 , 96 10 16 . c’est aussi une permutation avec répétitions : on écrit, sous les 32 cartes, le nom du joueur qui la reçoit (8 fois chaque nom). p. 8 pages 1 et 6 à 8 combinaisons pages 7 et 8 exercices variés 11 à 20 analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice 20</span><span class="ex-tag">p. 8</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">De combien de manières peut-on distribuer 32 cartes parmi 4 joueurs de manière que chaque joueur ait 8 cartes ?</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kv-20">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kv-20">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kv-20"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$C_{32}^{8}\cdot C_{24}^{8}\cdot C_{16}^{8}\cdot C_{8}^{8}=\dfrac{32!}{(8!)^{4}}\approx9{,}96\cdot10^{16}$</div></div></div></div></div>
+          <div class="panel" id="s-kv-20"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Le 1<sup>er</sup> joueur reçoit 8 cartes parmi 32 : $C_{32}^{8}=10\,518\,300$.</div></li>
+          <li><div class="stp">Le 2<sup>e</sup> : 8 parmi les 24 restantes : $C_{24}^{8}=735\,471$. Le 3<sup>e</sup> : $C_{16}^{8}=12\,870$. Le 4<sup>e</sup> prend les 8 dernières : $C_{8}^{8}=1$.</div></li>
+          <li><div class="stp">Total : $10\,518\,300\times735\,471\times12\,870\times1=\dfrac{32!}{8!\,8!\,8!\,8!}\approx9{,}96\cdot10^{16}$.</div></li>
+          <li><div class="stp">C’est aussi une permutation avec répétitions : on écrit, sous les 32 cartes, le nom du joueur qui la reçoit (8 fois chaque nom).</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-pascal">
+      <div class="sec-head">
+        <span class="kick">Pages 9 et 10</span>
+        <h2>Propriétés de $C_{n}^{k}$ et triangle de Pascal</h2>
+        <p>$C_{n}^{k}=C_{n}^{n-k}$ et $C_{n}^{k}=C_{n-1}^{k-1}+C_{n-1}^{k}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kc-prop" data-id="kc-prop" data-search="vérifiez les exemples du cours : a) c 8 3 =c 8 5 b) c 8 3 =c 7 2 +c 7 3 . a) 56=56 b) 56=21+35 a) c 8 3 = 8! 5! ,3! =56 et c 8 5 = 8! 3! ,5! =56 : choisir 3 objets revient à en laisser 5 de côté (propriété c n k =c n n-k ). b) c 7 2 =21 et c 7 3 =35 , donc 21+35=56=c 8 3 (propriété de pascal c n k =c n-1 k-1 +c n-1 k ). interprétation : parmi les comités de 3 personnes sur 8, ceux qui contiennent anne ( c 7 2 ) et ceux qui ne la contiennent pas ( c 7 3 ). à retenir aussi : c n n =1 , c n 0 =1 et 0!=1 . p. 9 pages 9 et 10 propriétés de c n k et triangle de pascal pages 9 et 10 propriétés et triangle de pascal analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Propriétés</span><span class="ex-tag">p. 9</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Vérifiez les exemples du cours : <b>a)</b> $C_{8}^{3}=C_{8}^{5}$ ; <b>b)</b> $C_{8}^{3}=C_{7}^{2}+C_{7}^{3}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-prop">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-prop">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-prop"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div><b>a)</b> $56=56$ &nbsp; <b>b)</b> $56=21+35$</div></div></div></div></div>
+          <div class="panel" id="s-kc-prop"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp"><b>a)</b> $C_{8}^{3}=\dfrac{8!}{5!\,3!}=56$ et $C_{8}^{5}=\dfrac{8!}{3!\,5!}=56$ : choisir 3 objets revient à en laisser 5 de côté (propriété $C_{n}^{k}=C_{n}^{n-k}$).</div></li>
+          <li><div class="stp"><b>b)</b> $C_{7}^{2}=21$ et $C_{7}^{3}=35$, donc $21+35=56=C_{8}^{3}$ (propriété de Pascal $C_{n}^{k}=C_{n-1}^{k-1}+C_{n-1}^{k}$).</div></li>
+          <li><div class="stp">Interprétation : parmi les comités de 3 personnes sur 8, ceux qui contiennent Anne ($C_{7}^{2}$) et ceux qui ne la contiennent pas ($C_{7}^{3}$).</div></li>
+          <li><div class="stp">À retenir aussi : $C_{n}^{n}=1$, $C_{n}^{0}=1$ et $0!=1$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kc-pascal" data-id="kc-pascal" data-search="complétez les lignes n=11 et n=12 du triangle de pascal à partir de la ligne n=10 : 1 10 45 120 210 252 210 120 45 10 1 . n=11 : 1 11 55 165 330 462 462 330 165 55 11 1 n=12 : 1 12 66 220 495 792 924 792 495 220 66 12 1 n 0 1 2 3 4 5 6 7 8 9 10 11 12 9 1 9 36 84 126 126 84 36 9 1 10 1 10 45 120 210 252 210 120 45 10 1 11 1 11 55 165 330 462 462 330 165 55 11 1 12 1 12 66 220 495 792 924 792 495 220 66 12 1 chaque ligne commence et finit par 1 ( c n 0 =c n n =1 ). chaque nombre est la somme des deux nombres situés au-dessus (à gauche et juste au-dessus) : c 11 k =c 10 k-1 +c 10 k . par exemple c 11 2 =10+45=55 , c 11 5 =210+252=462 . ligne 12 : c 12 6 =462+462=924 , c 12 3 =55+165=220 , etc. contrôles : chaque ligne est symétrique ( c n k =c n n-k ) et sa somme vaut 2 n : 2 11 =2 ,048 et 2 12 =4 ,096 . p. 10 pages 9 et 10 propriétés de c n k et triangle de pascal pages 9 et 10 propriétés et triangle de pascal analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Triangle</span><span class="ex-tag">p. 10</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Complétez les lignes $n=11$ et $n=12$ du triangle de Pascal à partir de la ligne $n=10$ : $1\;\;10\;\;45\;\;120\;\;210\;\;252\;\;210\;\;120\;\;45\;\;10\;\;1$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kc-pascal">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kc-pascal">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kc-pascal"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$n=11$ : $1\;\;11\;\;55\;\;165\;\;330\;\;462\;\;462\;\;330\;\;165\;\;55\;\;11\;\;1$<br>$n=12$ : $1\;\;12\;\;66\;\;220\;\;495\;\;792\;\;924\;\;792\;\;495\;\;220\;\;66\;\;12\;\;1$<div class="ls-tw"><table><thead><tr><th>$n$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><th>9</th><td>1</td><td>9</td><td>36</td><td>84</td><td>126</td><td>126</td><td>84</td><td>36</td><td>9</td><td>1</td><td></td><td></td><td></td></tr><tr><th>10</th><td>1</td><td>10</td><td>45</td><td>120</td><td>210</td><td>252</td><td>210</td><td>120</td><td>45</td><td>10</td><td>1</td><td></td><td></td></tr><tr><th>11</th><td>1</td><td>11</td><td>55</td><td>165</td><td>330</td><td>462</td><td>462</td><td>330</td><td>165</td><td>55</td><td>11</td><td>1</td><td></td></tr><tr><th>12</th><td>1</td><td>12</td><td>66</td><td>220</td><td>495</td><td>792</td><td>924</td><td>792</td><td>495</td><td>220</td><td>66</td><td>12</td><td>1</td></tr></tbody></table></div></div></div></div></div></div>
+          <div class="panel" id="s-kc-pascal"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Chaque ligne commence et finit par $1$ ($C_{n}^{0}=C_{n}^{n}=1$).</div></li>
+          <li><div class="stp">Chaque nombre est la somme des deux nombres situés au-dessus (à gauche et juste au-dessus) : $C_{11}^{k}=C_{10}^{k-1}+C_{10}^{k}$. Par exemple $C_{11}^{2}=10+45=55$, $C_{11}^{5}=210+252=462$.</div></li>
+          <li><div class="stp">Ligne 12 : $C_{12}^{6}=462+462=924$, $C_{12}^{3}=55+165=220$, etc.</div></li>
+          <li><div class="stp">Contrôles : chaque ligne est symétrique ($C_{n}^{k}=C_{n}^{n-k}$) et sa somme vaut $2^{n}$ : $2^{11}=2\,048$ et $2^{12}=4\,096$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="sec" id="k-newton">
+      <div class="sec-head">
+        <span class="kick">Page 12</span>
+        <h2>Binôme de Newton</h2>
+        <p>$(a+b)^{n}=\sum C_{n}^{i}\,a^{n-i}b^{i}$ ; terme général et terme en $x^{p}$</p>
+      </div>
+      <div class="cards">
+      <article class="ex" id="x-kn-46" data-id="kn-46" data-search="écrivez les développements de (a+b) 4 et de (a+b) 6 . (a+b) 4 =a 4 +4a 3 b+6a 2 b 2 +4ab 3 +b 4 (a+b) 6 =a 6 +6a 5 b+15a 4 b 2 +20a 3 b 3 +15a 2 b 4 +6ab 5 +b 6 les coefficients sont la ligne n du triangle de pascal : ligne 4 : 1 4 6 4 1 ligne 6 : 1 6 15 20 15 6 1 . les exposants de a descendent de n à 0 , ceux de b montent de 0 à n leur somme vaut toujours n . formule : (a+b) n = i=0 n c n i ,a n-i b i . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Exercice</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Écrivez les développements de $(a+b)^{4}$ et de $(a+b)^{6}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-46">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-46">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-46"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$(a+b)^{4}=a^{4}+4a^{3}b+6a^{2}b^{2}+4ab^{3}+b^{4}$<br>$(a+b)^{6}=a^{6}+6a^{5}b+15a^{4}b^{2}+20a^{3}b^{3}+15a^{2}b^{4}+6ab^{5}+b^{6}$</div></div></div></div></div>
+          <div class="panel" id="s-kn-46"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Les coefficients sont la ligne $n$ du triangle de Pascal : ligne 4 : $1\;4\;6\;4\;1$ ; ligne 6 : $1\;6\;15\;20\;15\;6\;1$.</div></li>
+          <li><div class="stp">Les exposants de $a$ <strong>descendent</strong> de $n$ à $0$, ceux de $b$ <strong>montent</strong> de $0$ à $n$ ; leur somme vaut toujours $n$.</div></li>
+          <li><div class="stp">Formule : $(a+b)^{n}=\displaystyle\sum_{i=0}^{n}C_{n}^{i}\,a^{n-i}b^{i}$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-1a" data-id="kn-1a" data-search="développez (x+2) 5 . x 5 +10x 4 +40x 3 +80x 2 +80x+32 ligne 5 : 1 5 10 10 5 1 , avec a=x et b=2 . x 5 +5x 4 2+10x 3 4+10x 2 8+5x 16+32 . =x 5 +10x 4 +40x 3 +80x 2 +80x+32 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 1a</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Développez $(x+2)^{5}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-1a">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-1a">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-1a"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$x^{5}+10x^{4}+40x^{3}+80x^{2}+80x+32$</div></div></div></div></div>
+          <div class="panel" id="s-kn-1a"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Ligne 5 : $1\;5\;10\;10\;5\;1$, avec $a=x$ et $b=2$.</div></li>
+          <li><div class="stp">$x^{5}+5x^{4}\cdot2+10x^{3}\cdot4+10x^{2}\cdot8+5x\cdot16+32$.</div></li>
+          <li><div class="stp">$=x^{5}+10x^{4}+40x^{3}+80x^{2}+80x+32$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-1b" data-id="kn-1b" data-search="développez (a-3) 4 . a 4 -12a 3 +54a 2 -108a+81 ligne 4 : 1 4 6 4 1 , avec b=-3 : les signes alternent (puissances impaires de -3 négatives). a 4 +4a 3 (-3)+6a 2 (9)+4a(-27)+81 . =a 4 -12a 3 +54a 2 -108a+81 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 1b</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Développez $(a-3)^{4}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-1b">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-1b">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-1b"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$a^{4}-12a^{3}+54a^{2}-108a+81$</div></div></div></div></div>
+          <div class="panel" id="s-kn-1b"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Ligne 4 : $1\;4\;6\;4\;1$, avec $b=-3$ : les signes <strong>alternent</strong> (puissances impaires de $-3$ négatives).</div></li>
+          <li><div class="stp">$a^{4}+4a^{3}(-3)+6a^{2}(9)+4a(-27)+81$.</div></li>
+          <li><div class="stp">$=a^{4}-12a^{3}+54a^{2}-108a+81$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-1c" data-id="kn-1c" data-search="développez (2a-3b) 5 . 32a 5 -240a 4 b+720a 3 b 2 -1080a 2 b 3 +810ab 4 -243b 5 ligne 5 : 1 5 10 10 5 1 , avec 2a et -3b : on élève tout le terme à la puissance ( (2a) 4 =16a 4 ). (2a) 5 +5(2a) 4 (-3b)+10(2a) 3 (-3b) 2 +10(2a) 2 (-3b) 3 +5(2a)(-3b) 4 +(-3b) 5 . =32a 5 -240a 4 b+720a 3 b 2 -1080a 2 b 3 +810ab 4 -243b 5 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 1c</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Développez $(2a-3b)^{5}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-1c">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-1c">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-1c"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$32a^{5}-240a^{4}b+720a^{3}b^{2}-1080a^{2}b^{3}+810ab^{4}-243b^{5}$</div></div></div></div></div>
+          <div class="panel" id="s-kn-1c"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Ligne 5 : $1\;5\;10\;10\;5\;1$, avec $2a$ et $-3b$ : on élève <strong>tout le terme</strong> à la puissance ($(2a)^{4}=16a^{4}$).</div></li>
+          <li><div class="stp">$(2a)^{5}+5(2a)^{4}(-3b)+10(2a)^{3}(-3b)^{2}+10(2a)^{2}(-3b)^{3}+5(2a)(-3b)^{4}+(-3b)^{5}$.</div></li>
+          <li><div class="stp">$=32a^{5}-240a^{4}b+720a^{3}b^{2}-1080a^{2}b^{3}+810ab^{4}-243b^{5}$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-1d" data-id="kn-1d" data-search="développez (x+ 1x ) 6 . x 6 +6x 4 +15x 2 +20+ 15 x 2 + 6 x 4 + 1 x 6 ligne 6 : 1 6 15 20 15 6 1 , avec b= 1x=x -1 . le terme général c 6 i ,x 6-i x -i =c 6 i ,x 6-2i : les exposants sont 6,4,2,0,-2,-4,-6 . =x 6 +6x 4 +15x 2 +20+15x -2 +6x -4 +x -6 le terme constant vaut 20 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 1d</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Développez $\left(x+\dfrac1x\right)^{6}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-1d">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-1d">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-1d"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$x^{6}+6x^{4}+15x^{2}+20+\dfrac{15}{x^{2}}+\dfrac{6}{x^{4}}+\dfrac{1}{x^{6}}$</div></div></div></div></div>
+          <div class="panel" id="s-kn-1d"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Ligne 6 : $1\;6\;15\;20\;15\;6\;1$, avec $b=\frac1x=x^{-1}$.</div></li>
+          <li><div class="stp">Le terme général $C_{6}^{i}\,x^{6-i}x^{-i}=C_{6}^{i}\,x^{6-2i}$ : les exposants sont $6,4,2,0,-2,-4,-6$.</div></li>
+          <li><div class="stp">$=x^{6}+6x^{4}+15x^{2}+20+15x^{-2}+6x^{-4}+x^{-6}$ ; le terme constant vaut $20$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-2a" data-id="kn-2a" data-search="calculez le terme en x 6 dans (3x 2 -2) 10 . -414 ,720 ,x 6 terme général : c 10 i (3x 2 ) 10-i (-2) i =c 10 i ,3 10-i (-2) i ,x 20-2i . on veut 20-2i=6 , donc i=7 . c 10 7 3 3 (-2) 7 =120 27 (-128)=-414 ,720 : le terme est -414 ,720 ,x 6 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 2a</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez le terme en $x^{6}$ dans $(3x^{2}-2)^{10}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-2a">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-2a">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-2a"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$-414\,720\,x^{6}$</div></div></div></div></div>
+          <div class="panel" id="s-kn-2a"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Terme général : $C_{10}^{i}(3x^{2})^{10-i}(-2)^{i}=C_{10}^{i}\,3^{10-i}(-2)^{i}\,x^{20-2i}$.</div></li>
+          <li><div class="stp">On veut $20-2i=6$, donc $i=7$.</div></li>
+          <li><div class="stp">$C_{10}^{7}\cdot3^{3}\cdot(-2)^{7}=120\cdot27\cdot(-128)=-414\,720$ : le terme est $-414\,720\,x^{6}$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-2b" data-id="kn-2b" data-search="calculez le terme en x dans (2x 2 - 4x ) 5 . -2 ,560 ,x terme général : c 5 i (2x 2 ) 5-i (- 4x ) i =c 5 i ,2 5-i (-4) i ,x 10-2i-i =c 5 i ,2 5-i (-4) i ,x 10-3i . on veut 10-3i=1 , donc i=3 . c 5 3 2 2 (-4) 3 =10 4 (-64)=-2 ,560 : le terme est -2 ,560 ,x . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 2b</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez le terme en $x$ dans $\left(2x^{2}-\dfrac4x\right)^{5}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-2b">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-2b">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-2b"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$-2\,560\,x$</div></div></div></div></div>
+          <div class="panel" id="s-kn-2b"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Terme général : $C_{5}^{i}(2x^{2})^{5-i}\left(-\frac4x\right)^{i}=C_{5}^{i}\,2^{5-i}(-4)^{i}\,x^{10-2i-i}=C_{5}^{i}\,2^{5-i}(-4)^{i}\,x^{10-3i}$.</div></li>
+          <li><div class="stp">On veut $10-3i=1$, donc $i=3$.</div></li>
+          <li><div class="stp">$C_{5}^{3}\cdot2^{2}\cdot(-4)^{3}=10\cdot4\cdot(-64)=-2\,560$ : le terme est $-2\,560\,x$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-2c" data-id="kn-2c" data-search="calculez le terme en x 3 dans (2x- 1 4x 2 ) 12 . -1 ,760 ,x 3 terme général : c 12 i (2x) 12-i (- 1 4x 2 ) i =c 12 i ,2 12-i (- 14 ) i x 12-i-2i =c 12 i ,2 12-i (- 14 ) i x 12-3i . on veut 12-3i=3 , donc i=3 . c 12 3 2 9 (- 14 ) 3 =220 512 (- 1 64 )=-1 ,760 : le terme est -1 ,760 ,x 3 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 2c</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez le terme en $x^{3}$ dans $\left(2x-\dfrac{1}{4x^{2}}\right)^{12}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-2c">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-2c">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-2c"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$-1\,760\,x^{3}$</div></div></div></div></div>
+          <div class="panel" id="s-kn-2c"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Terme général : $C_{12}^{i}(2x)^{12-i}\left(-\frac{1}{4x^{2}}\right)^{i}=C_{12}^{i}\,2^{12-i}\left(-\frac14\right)^{i}x^{12-i-2i}=C_{12}^{i}\,2^{12-i}\left(-\frac14\right)^{i}x^{12-3i}$.</div></li>
+          <li><div class="stp">On veut $12-3i=3$, donc $i=3$.</div></li>
+          <li><div class="stp">$C_{12}^{3}\cdot2^{9}\cdot\left(-\frac14\right)^{3}=220\cdot512\cdot\left(-\frac{1}{64}\right)=-1\,760$ : le terme est $-1\,760\,x^{3}$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-2d" data-id="kn-2d" data-search="calculez le terme en x 4 dans (2x- 1 4x 2 ) 12 . il n’y a pas de terme en x 4 (coefficient 0 ). même terme général qu’en c) : l’exposant de x est 12-3i . 12-3i=4 i= 83 , qui n’est pas un entier . aucun terme du développement ne contient x 4 : son coefficient est nul. (les exposants possibles sont 12, 9, 6, 3, 0, -3, , -24 .) p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 2d</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez le terme en $x^{4}$ dans $\left(2x-\dfrac{1}{4x^{2}}\right)^{12}$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-2d">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-2d">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-2d"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>Il n’y a pas de terme en $x^{4}$ (coefficient $0$).</div></div></div></div></div>
+          <div class="panel" id="s-kn-2d"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">Même terme général qu’en c) : l’exposant de $x$ est $12-3i$.</div></li>
+          <li><div class="stp">$12-3i=4\iff i=\frac83$, qui n’est <strong>pas un entier</strong>.</div></li>
+          <li><div class="stp">Aucun terme du développement ne contient $x^{4}$ : son coefficient est nul. (Les exposants possibles sont $12, 9, 6, 3, 0, -3, \dots, -24$.)</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      <article class="ex" id="x-kn-3" data-id="kn-3" data-search="calculez (x 2 +1) 6 ,dx . x 13 13 + 6x 11 11 + 5x 9 3 + 20x 7 7 +3x 5 +2x 3 +x+c on développe d’abord avec la ligne 6 : (x 2 +1) 6 =x 12 +6x 10 +15x 8 +20x 6 +15x 4 +6x 2 +1 . on intègre terme à terme avec x n dx= x n+1 n+1 . x 13 13 + 6x 11 11 + 15x 9 9 + 20x 7 7 + 15x 5 5 + 6x 3 3 +x+c , et on simplifie 15 9 = 53 , 15 5 =3 , 63=2 . p. 12 page 12 binôme de newton page 12 binôme de newton analyse combinatoire dénombrement">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="ex-body">
+          <div class="ex-top">
+            <span class="ex-num">Ex. 3</span><span class="ex-tag">p. 12</span>
+            <button type="button" class="done-btn js-done" aria-pressed="false">✓ Fait</button>
+          </div>
+          <div class="ex-q">Calculez $\displaystyle\int(x^{2}+1)^{6}\,dx$.</div>
+          <div class="ex-tools">
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="a-kn-3">Réponse</button>
+            <button type="button" class="btn-sm js-toggle" aria-expanded="false" aria-controls="s-kn-3">Solution détaillée</button>
+            <button type="button" class="btn-sm js-work work" aria-controls="ws">✎ Brouillon</button>
+          </div>
+          <div class="panel" id="a-kn-3"><div class="inner"><div class="pad"><div class="ans-box"><span class="lbl">Réponse</span><div>$\dfrac{x^{13}}{13}+\dfrac{6x^{11}}{11}+\dfrac{5x^{9}}{3}+\dfrac{20x^{7}}{7}+3x^{5}+2x^{3}+x+C$</div></div></div></div></div>
+          <div class="panel" id="s-kn-3"><div class="inner"><div class="pad"><div class="sol-box"><span class="lbl">Démarche</span><ol>
+          <li><div class="stp">On développe d’abord avec la ligne 6 : $(x^{2}+1)^{6}=x^{12}+6x^{10}+15x^{8}+20x^{6}+15x^{4}+6x^{2}+1$.</div></li>
+          <li><div class="stp">On intègre terme à terme avec $\displaystyle\int x^{n}dx=\frac{x^{n+1}}{n+1}$.</div></li>
+          <li><div class="stp">$\dfrac{x^{13}}{13}+\dfrac{6x^{11}}{11}+\dfrac{15x^{9}}{9}+\dfrac{20x^{7}}{7}+\dfrac{15x^{5}}{5}+\dfrac{6x^{3}}{3}+x+C$, et on simplifie $\frac{15}{9}=\frac53$, $\frac{15}{5}=3$, $\frac63=2$.</div></li>
+          </ol></div></div></div></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </div>
+    <div class="layout" data-mode="exo" hidden>
+    <section class="sec" id="e-combi-intro">
+      <div class="sec-head">
+        <span class="kick">Page 1</span>
+        <h2>Problèmes introductifs</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    <section class="sec" id="e-combi-cours">
+      <div class="sec-head">
+        <span class="kick">Pages 2 à 6</span>
+        <h2>Exemples et exercices du cours</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    <section class="sec" id="e-combi-v1">
+      <div class="sec-head">
+        <span class="kick">Pages 6 et 7</span>
+        <h2>Exercices variés 1 à 10</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    <section class="sec" id="e-combi-v2">
+      <div class="sec-head">
+        <span class="kick">Pages 7 et 8</span>
+        <h2>Exercices variés 11 à 20</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    <section class="sec" id="e-combi-pascal">
+      <div class="sec-head">
+        <span class="kick">Pages 9 et 10</span>
+        <h2>Propriétés et triangle de Pascal</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    <section class="sec" id="e-combi-newton">
+      <div class="sec-head">
+        <span class="kick">Page 12</span>
+        <h2>Binôme de Newton</h2>
+      </div>
+      <div class="cards">
+
+      </div>
+    </section>
+    </div>
+  </div>
     </main>
   </div>
 
   <footer class="foot">
-    <span><em>Nombres complexes</em>, <em>Fonctions réciproques</em>, <em>Fonctions cyclométriques</em> et <em>Fonctions exponentielles et logarithmiques</em> — 6ᵉ · 330 exercices, réponses vérifiées</span>
+    <span><em>Nombres complexes</em>, <em>Fonctions réciproques</em>, <em>Fonctions cyclométriques</em>, <em>Fonctions exponentielles et logarithmiques</em> et <em>Analyse combinatoire</em> — 6ᵉ · 380 exercices, réponses vérifiées</span>
     <span>Cochez « Fait » : votre progression reste enregistrée dans ce navigateur.</span>
   </footer>
 </div>
-<script type="application/json" id="layouts">{"complexes":{"theme":[["methodes",["methodes-m1","methodes-m2","methodes-m3","methodes-m4"]],["histo",["histo-h1","histo-h2"]],["egalite",["egalite-1a","egalite-1b","egalite-1c"]],["calculs",["calculs-2a","calculs-2b","calculs-2c","calculs-2d","calculs-2e","calculs-2f","calculs-2g","calculs-2h","calculs-2i","calculs-2j","calculs-2k","calculs-2l","ulb3-3"]],["binome",["binome-a","binome-b","binome-c","binome-d","binome-e","binome-f"]],["t-second",["complete-a","complete-b","complete-c","complete-d","complete-e","complete-f","complete-g","ulb-13"]],["t-param",["fpms-7","ulb-10","ulb-16"]],["t-bicarre",["complete-h","complete-i","complete-j","ulb-11","ulb-14"]],["t-poly",["alembert-1","alembert-2","alembert-3","alembert-4","alembert-5","alembert-6","fpms-8","ulb-9","ulb-12","ulb-15"]],["t-trigo",["nc-res-5","nc-trig-1a","nc-trig-1b","nc-trig-1c","nc-trig-1d","nc-trig-2a","nc-trig-2b","nc-trig-2c","nc-trig-2d","nc-trig-2e","nc-trig-2f","nc-trig-2g","nc-trig-2h","nc-trig-2i","nc-trig-2j","nc-trig-3"]],["t-moivre",["nc-res-6","nc-ops-1a","nc-ops-1b","nc-ops-1c","nc-ops-1d","nc-ops-1e","nc-ops-1f","nc-ops-1g","nc-ops-1h","nc-ops-2a","nc-ops-2b","nc-ops-4a","nc-ops-4b","nc-ops-4c","nc-ops-4d","nc-ops-4e","nc-ops-4f","nc-ops-4g","nc-ops-4h","nc-var-2","nc-var-7"]],["t-trigform",["nc-ops-3","nc-ops-5","nc-var-1","nc-var-4","nc-var-11","nc-var-12"]],["t-racines",["nc-res-7","nc-res-8","nc-rac-1a","nc-rac-1b","nc-rac-1c","nc-rac-1d","nc-rac-1e","nc-rac-1f","nc-rac-2","nc-var-3","nc-var-5","nc-var-6","nc-var-8"]],["t-transfo",["nc-tr-1","nc-tr-2","nc-tr-3","nc-tr-4","nc-tr-5"]],["t-geo",["nc-res-9","nc-geo-a","nc-geo-b","nc-geo-c","nc-res-10","nc-pb-2","nc-pb-3","nc-pb-4","nc-pb-5","nc-var-9","nc-var-10"]]],"exo":[["e-complexes-cours",["methodes-m1","methodes-m2","methodes-m3","methodes-m4"]],["e-complexes-intro",["histo-h1","histo-h2"]],["e-complexes-p5-1",["egalite-1a","egalite-1b","egalite-1c"]],["e-complexes-p5-2",["calculs-2a","calculs-2b","calculs-2c","calculs-2d","calculs-2e","calculs-2f","calculs-2g","calculs-2h","calculs-2i","calculs-2j","calculs-2k","calculs-2l"]],["e-complexes-p5-3",["ulb3-3"]],["e-complexes-p6",["binome-a","binome-b","binome-c","binome-d","binome-e","binome-f"]],["e-complexes-p7",["complete-a","complete-b","complete-c","complete-d","complete-e","complete-f","complete-g","complete-h","complete-i","complete-j"]],["e-complexes-p9-1",["alembert-1"]],["e-complexes-p9-2",["alembert-2"]],["e-complexes-p9-3",["alembert-3"]],["e-complexes-p9-4",["alembert-4"]],["e-complexes-p9-5",["alembert-5"]],["e-complexes-p9-6",["alembert-6"]],["e-complexes-p9-7",["fpms-7"]],["e-complexes-p9-8",["fpms-8"]],["e-complexes-p10-9",["ulb-9"]],["e-complexes-p10-10",["ulb-10"]],["e-complexes-p10-11",["ulb-11"]],["e-complexes-p10-12",["ulb-12"]],["e-complexes-p10-13",["ulb-13"]],["e-complexes-p10-14",["ulb-14"]],["e-complexes-p10-15",["ulb-15"]],["e-complexes-p10-16",["ulb-16"]],["e-complexes-r13",["nc-res-5"]],["e-complexes-p14-1",["nc-trig-1a","nc-trig-1b","nc-trig-1c","nc-trig-1d"]],["e-complexes-p14-2",["nc-trig-2a","nc-trig-2b","nc-trig-2c","nc-trig-2d","nc-trig-2e","nc-trig-2f","nc-trig-2g","nc-trig-2h","nc-trig-2i","nc-trig-2j"]],["e-complexes-p14-3",["nc-trig-3"]],["e-complexes-r17",["nc-res-6"]],["e-complexes-p18-1",["nc-ops-1a","nc-ops-1b","nc-ops-1c","nc-ops-1d","nc-ops-1e","nc-ops-1f","nc-ops-1g","nc-ops-1h"]],["e-complexes-p18-2",["nc-ops-2a","nc-ops-2b"]],["e-complexes-p18-3",["nc-ops-3"]],["e-complexes-p18-4",["nc-ops-4a","nc-ops-4b","nc-ops-4c","nc-ops-4d","nc-ops-4e","nc-ops-4f","nc-ops-4g","nc-ops-4h"]],["e-complexes-p18-5",["nc-ops-5"]],["e-complexes-r19",["nc-res-7","nc-res-8"]],["e-complexes-p21-1",["nc-rac-1a","nc-rac-1b","nc-rac-1c","nc-rac-1d","nc-rac-1e","nc-rac-1f"]],["e-complexes-p21-2",["nc-rac-2"]],["e-complexes-var",["nc-var-1","nc-var-2","nc-var-3","nc-var-4","nc-var-5","nc-var-6","nc-var-7","nc-var-8","nc-var-9","nc-var-10","nc-var-11","nc-var-12"]],["e-complexes-p27-1",["nc-tr-1"]],["e-complexes-p27-2",["nc-tr-2"]],["e-complexes-p27-3",["nc-tr-3"]],["e-complexes-p27-4",["nc-tr-4"]],["e-complexes-p27-5",["nc-tr-5"]],["e-complexes-r28",["nc-res-9"]],["e-complexes-p29",["nc-geo-a","nc-geo-b","nc-geo-c"]],["e-complexes-r29",["nc-res-10"]],["e-complexes-pb",["nc-pb-2","nc-pb-3","nc-pb-4","nc-pb-5"]]]},"cyclo":{"theme":[["c-methodes",["c-methodes-m1","c-methodes-m2","c-methodes-m3"]],["c-valeurs",["c-valeurs-1a","c-valeurs-1b","c-valeurs-1c","c-valeurs-1d","c-valeurs-1e","c-valeurs-1f"]],["c-equations",["c-equations-2a","c-equations-2b","c-equations-2c","c-equations-2d","c-equations-2e","c-equations-2f"]],["c-sommes",["c-sommes-3a","c-sommes-3b","c-sommes-4a","c-sommes-4b","c-sommes-10"]],["c-derivees",["c-derivees-5a","c-derivees-5b","c-derivees-5c","c-derivees-5d","c-derivees-5e","c-derivees-5f"]],["c-identites",["c-identites-6","c-identites-9a","c-identites-9b","c-identites-9c"]],["c-graphes",["c-graphes-7a","c-graphes-7b","c-graphes-8","fig13","c-graphes-13a","c-graphes-13b","c-graphes-13c","c-graphes-13d","c-graphes-13e","c-graphes-13f","c-graphes-13g"]],["c-arctan",["c-arctan-11a","c-arctan-11b","c-arctan-11c"]],["c-limites",["c-limites-12a","c-limites-12b","c-limites-12c","c-limites-12d","c-limites-12e"]]],"exo":[["e-cyclo-cours",["c-methodes-m1","c-methodes-m2","c-methodes-m3"]],["e-cyclo-1",["c-valeurs-1a","c-valeurs-1b","c-valeurs-1c","c-valeurs-1d","c-valeurs-1e","c-valeurs-1f"]],["e-cyclo-2",["c-equations-2a","c-equations-2b","c-equations-2c","c-equations-2d","c-equations-2e","c-equations-2f"]],["e-cyclo-3",["c-sommes-3a","c-sommes-3b"]],["e-cyclo-4",["c-sommes-4a","c-sommes-4b"]],["e-cyclo-5",["c-derivees-5a","c-derivees-5b","c-derivees-5c","c-derivees-5d","c-derivees-5e","c-derivees-5f"]],["e-cyclo-6",["c-identites-6"]],["e-cyclo-7",["c-graphes-7a","c-graphes-7b"]],["e-cyclo-8",["c-graphes-8"]],["e-cyclo-9",["c-identites-9a","c-identites-9b","c-identites-9c"]],["e-cyclo-10",["c-sommes-10"]],["e-cyclo-11",["c-arctan-11a","c-arctan-11b","c-arctan-11c"]],["e-cyclo-12",["c-limites-12a","c-limites-12b","c-limites-12c","c-limites-12d","c-limites-12e"]],["e-cyclo-13",["fig13","c-graphes-13a","c-graphes-13b","c-graphes-13c","c-graphes-13d","c-graphes-13e","c-graphes-13f","c-graphes-13g"]]]},"explog":{"theme":[["l-methode",["lg-ex4"]],["l-base",["lg-s1a","lg-s1b","lg-s1c","lg-s1d","lg-s1e","lg-s1f","lg-s1g","lg-s1h","lg-s1i","lg-s1j"]],["l-passlog",["lg-s2a","lg-s2b","lg-s2c","lg-s2d","lg-s2e","lg-s3a","lg-s3b","lg-s3c","lg-s3d","lg-s3e","lg-s3f"]],["l-log",["lg-s4a","lg-s4b","lg-s4c","lg-s4d","lg-s4e","lg-s4f","lg-s4g","lg-s4h","lg-s4i","lg-s4j"]],["l-prop",["lg-s5a","lg-s5b","lg-s5c","lg-s5d","lg-s5e","lg-s5f","lg-s5g","lg-s5h","lg-s5i","lg-s5j"]],["l-ineqexp",["lg-s6a","lg-s6b","lg-s6c","lg-s6d","lg-s6e","lg-s6f","lg-s6g"]],["l-ineqlog",["lg-s6h","lg-s6i","lg-s6j","lg-s6k","lg-s6l"]],["l-pb",["lg-p2","lg-p3","lg-p4","lg-p5a","lg-p5b","lg-p5c"]],["l-pbe",["lg-6a","lg-6b","lg-6c","lg-7a","lg-7b","lg-7c"]],["l-dexp",["lg-d29a","lg-d29b","lg-d29c","lg-d29d","lg-d30"]],["l-deriv",["lg-r31a","lg-r31b","lg-r31c","lg-r31d","lg-d33-1","lg-d33-2","lg-d33-3","lg-d33-4","lg-d33-5","lg-d33-6","lg-d33-7","lg-d33-8","lg-d33-9","lg-d33-10","lg-d33-11","lg-d33-12"]],["l-limref",["lg-l1a","lg-l1b","lg-l1c","lg-l1d","lg-l1e","lg-l1f","lg-l1g","lg-l1h","lg-l2a","lg-l2b","lg-l2c","lg-l2d","lg-l2e","lg-l2f","lg-l2g","lg-l2h"]],["l-hosp",["lg-r36-1","lg-r36-2","lg-r36-3","lg-h36a","lg-h36b","lg-h36c","lg-h36d","lg-h36e","lg-h36f","lg-h36g","lg-h36h"]],["l-etude",["lg-et1a","lg-et1b","lg-et1c","lg-et1d","lg-et1e","lg-et1f","lg-et2","lg-et3"]],["l-logist",["lg-et4a","lg-et4b","lg-et4c","lg-et4d","lg-et4e","lg-et5a","lg-et5b","lg-et5c"]]],"exo":[["e-explog-ex4",["lg-ex4"]],["e-explog-s1",["lg-s1a","lg-s1b","lg-s1c","lg-s1d","lg-s1e","lg-s1f","lg-s1g","lg-s1h","lg-s1i","lg-s1j"]],["e-explog-s2",["lg-s2a","lg-s2b","lg-s2c","lg-s2d","lg-s2e"]],["e-explog-s3",["lg-s3a","lg-s3b","lg-s3c","lg-s3d","lg-s3e","lg-s3f"]],["e-explog-s4",["lg-s4a","lg-s4b","lg-s4c","lg-s4d","lg-s4e","lg-s4f","lg-s4g","lg-s4h","lg-s4i","lg-s4j"]],["e-explog-s5",["lg-s5a","lg-s5b","lg-s5c","lg-s5d","lg-s5e","lg-s5f","lg-s5g","lg-s5h","lg-s5i","lg-s5j"]],["e-explog-s6",["lg-s6a","lg-s6b","lg-s6c","lg-s6d","lg-s6e","lg-s6f","lg-s6g","lg-s6h","lg-s6i","lg-s6j","lg-s6k","lg-s6l"]],["e-explog-2",["lg-p2"]],["e-explog-3",["lg-p3"]],["e-explog-4",["lg-p4"]],["e-explog-5",["lg-p5a","lg-p5b","lg-p5c"]],["e-explog-6",["lg-6a","lg-6b","lg-6c"]],["e-explog-7",["lg-7a","lg-7b","lg-7c"]],["e-explog-p29",["lg-d29a","lg-d29b","lg-d29c","lg-d29d"]],["e-explog-p30",["lg-d30"]],["e-explog-r31",["lg-r31a","lg-r31b","lg-r31c","lg-r31d"]],["e-explog-p33",["lg-d33-1","lg-d33-2","lg-d33-3","lg-d33-4","lg-d33-5","lg-d33-6","lg-d33-7","lg-d33-8","lg-d33-9","lg-d33-10","lg-d33-11","lg-d33-12"]],["e-explog-l1",["lg-l1a","lg-l1b","lg-l1c","lg-l1d","lg-l1e","lg-l1f","lg-l1g","lg-l1h"]],["e-explog-l2",["lg-l2a","lg-l2b","lg-l2c","lg-l2d","lg-l2e","lg-l2f","lg-l2g","lg-l2h"]],["e-explog-r36",["lg-r36-1","lg-r36-2","lg-r36-3"]],["e-explog-p36",["lg-h36a","lg-h36b","lg-h36c","lg-h36d","lg-h36e","lg-h36f","lg-h36g","lg-h36h"]],["e-explog-et1",["lg-et1a","lg-et1b","lg-et1c","lg-et1d","lg-et1e","lg-et1f"]],["e-explog-et2",["lg-et2"]],["e-explog-et3",["lg-et3"]],["e-explog-et4",["lg-et4a","lg-et4b","lg-et4c","lg-et4d","lg-et4e"]],["e-explog-et5",["lg-et5a","lg-et5b","lg-et5c"]]]},"recip":{"theme":[["r-cours",["rc-ex1","rc-ex2","rc-r1","rc-r2"]],["r-inject",["rc-p2","rc-1a","rc-1d","rc-1e","rc-1g","rc-1h","rc-1i","rc-2","rc-6"]],["r-restr",["rc-p4","rc-1b","rc-1c","rc-1f","rc-1j"]],["r-compo",["rc-4","rc-5","rc-3","rc-7"]],["r-deriv",["rc-12ex","rc-12-1","rc-12-2","rc-12-3"]]],"exo":[["e-recip-cours",["rc-ex1","rc-ex2"]],["e-recip-p2",["rc-p2"]],["e-recip-p4",["rc-p4"]],["e-recip-res",["rc-r1","rc-r2"]],["e-recip-1",["rc-1a","rc-1b","rc-1c","rc-1d","rc-1e","rc-1f","rc-1g","rc-1h","rc-1i","rc-1j"]],["e-recip-2",["rc-2"]],["e-recip-3",["rc-3"]],["e-recip-4",["rc-4"]],["e-recip-5",["rc-5"]],["e-recip-6",["rc-6"]],["e-recip-7",["rc-7"]],["e-recip-12",["rc-12ex","rc-12-1","rc-12-2","rc-12-3"]]]}}</script>
+<script type="application/json" id="layouts">{"complexes":{"theme":[["methodes",["methodes-m1","methodes-m2","methodes-m3","methodes-m4"]],["histo",["histo-h1","histo-h2"]],["egalite",["egalite-1a","egalite-1b","egalite-1c"]],["calculs",["calculs-2a","calculs-2b","calculs-2c","calculs-2d","calculs-2e","calculs-2f","calculs-2g","calculs-2h","calculs-2i","calculs-2j","calculs-2k","calculs-2l","ulb3-3"]],["binome",["binome-a","binome-b","binome-c","binome-d","binome-e","binome-f"]],["t-second",["complete-a","complete-b","complete-c","complete-d","complete-e","complete-f","complete-g","ulb-13"]],["t-param",["fpms-7","ulb-10","ulb-16"]],["t-bicarre",["complete-h","complete-i","complete-j","ulb-11","ulb-14"]],["t-poly",["alembert-1","alembert-2","alembert-3","alembert-4","alembert-5","alembert-6","fpms-8","ulb-9","ulb-12","ulb-15"]],["t-trigo",["nc-res-5","nc-trig-1a","nc-trig-1b","nc-trig-1c","nc-trig-1d","nc-trig-2a","nc-trig-2b","nc-trig-2c","nc-trig-2d","nc-trig-2e","nc-trig-2f","nc-trig-2g","nc-trig-2h","nc-trig-2i","nc-trig-2j","nc-trig-3"]],["t-moivre",["nc-res-6","nc-ops-1a","nc-ops-1b","nc-ops-1c","nc-ops-1d","nc-ops-1e","nc-ops-1f","nc-ops-1g","nc-ops-1h","nc-ops-2a","nc-ops-2b","nc-ops-4a","nc-ops-4b","nc-ops-4c","nc-ops-4d","nc-ops-4e","nc-ops-4f","nc-ops-4g","nc-ops-4h","nc-var-2","nc-var-7"]],["t-trigform",["nc-ops-3","nc-ops-5","nc-var-1","nc-var-4","nc-var-11","nc-var-12"]],["t-racines",["nc-res-7","nc-res-8","nc-rac-1a","nc-rac-1b","nc-rac-1c","nc-rac-1d","nc-rac-1e","nc-rac-1f","nc-rac-2","nc-var-3","nc-var-5","nc-var-6","nc-var-8"]],["t-transfo",["nc-tr-1","nc-tr-2","nc-tr-3","nc-tr-4","nc-tr-5"]],["t-geo",["nc-res-9","nc-geo-a","nc-geo-b","nc-geo-c","nc-res-10","nc-pb-2","nc-pb-3","nc-pb-4","nc-pb-5","nc-var-9","nc-var-10"]]],"exo":[["e-complexes-cours",["methodes-m1","methodes-m2","methodes-m3","methodes-m4"]],["e-complexes-intro",["histo-h1","histo-h2"]],["e-complexes-p5-1",["egalite-1a","egalite-1b","egalite-1c"]],["e-complexes-p5-2",["calculs-2a","calculs-2b","calculs-2c","calculs-2d","calculs-2e","calculs-2f","calculs-2g","calculs-2h","calculs-2i","calculs-2j","calculs-2k","calculs-2l"]],["e-complexes-p5-3",["ulb3-3"]],["e-complexes-p6",["binome-a","binome-b","binome-c","binome-d","binome-e","binome-f"]],["e-complexes-p7",["complete-a","complete-b","complete-c","complete-d","complete-e","complete-f","complete-g","complete-h","complete-i","complete-j"]],["e-complexes-p9-1",["alembert-1"]],["e-complexes-p9-2",["alembert-2"]],["e-complexes-p9-3",["alembert-3"]],["e-complexes-p9-4",["alembert-4"]],["e-complexes-p9-5",["alembert-5"]],["e-complexes-p9-6",["alembert-6"]],["e-complexes-p9-7",["fpms-7"]],["e-complexes-p9-8",["fpms-8"]],["e-complexes-p10-9",["ulb-9"]],["e-complexes-p10-10",["ulb-10"]],["e-complexes-p10-11",["ulb-11"]],["e-complexes-p10-12",["ulb-12"]],["e-complexes-p10-13",["ulb-13"]],["e-complexes-p10-14",["ulb-14"]],["e-complexes-p10-15",["ulb-15"]],["e-complexes-p10-16",["ulb-16"]],["e-complexes-r13",["nc-res-5"]],["e-complexes-p14-1",["nc-trig-1a","nc-trig-1b","nc-trig-1c","nc-trig-1d"]],["e-complexes-p14-2",["nc-trig-2a","nc-trig-2b","nc-trig-2c","nc-trig-2d","nc-trig-2e","nc-trig-2f","nc-trig-2g","nc-trig-2h","nc-trig-2i","nc-trig-2j"]],["e-complexes-p14-3",["nc-trig-3"]],["e-complexes-r17",["nc-res-6"]],["e-complexes-p18-1",["nc-ops-1a","nc-ops-1b","nc-ops-1c","nc-ops-1d","nc-ops-1e","nc-ops-1f","nc-ops-1g","nc-ops-1h"]],["e-complexes-p18-2",["nc-ops-2a","nc-ops-2b"]],["e-complexes-p18-3",["nc-ops-3"]],["e-complexes-p18-4",["nc-ops-4a","nc-ops-4b","nc-ops-4c","nc-ops-4d","nc-ops-4e","nc-ops-4f","nc-ops-4g","nc-ops-4h"]],["e-complexes-p18-5",["nc-ops-5"]],["e-complexes-r19",["nc-res-7","nc-res-8"]],["e-complexes-p21-1",["nc-rac-1a","nc-rac-1b","nc-rac-1c","nc-rac-1d","nc-rac-1e","nc-rac-1f"]],["e-complexes-p21-2",["nc-rac-2"]],["e-complexes-var",["nc-var-1","nc-var-2","nc-var-3","nc-var-4","nc-var-5","nc-var-6","nc-var-7","nc-var-8","nc-var-9","nc-var-10","nc-var-11","nc-var-12"]],["e-complexes-p27-1",["nc-tr-1"]],["e-complexes-p27-2",["nc-tr-2"]],["e-complexes-p27-3",["nc-tr-3"]],["e-complexes-p27-4",["nc-tr-4"]],["e-complexes-p27-5",["nc-tr-5"]],["e-complexes-r28",["nc-res-9"]],["e-complexes-p29",["nc-geo-a","nc-geo-b","nc-geo-c"]],["e-complexes-r29",["nc-res-10"]],["e-complexes-pb",["nc-pb-2","nc-pb-3","nc-pb-4","nc-pb-5"]]]},"cyclo":{"theme":[["c-methodes",["c-methodes-m1","c-methodes-m2","c-methodes-m3"]],["c-valeurs",["c-valeurs-1a","c-valeurs-1b","c-valeurs-1c","c-valeurs-1d","c-valeurs-1e","c-valeurs-1f"]],["c-equations",["c-equations-2a","c-equations-2b","c-equations-2c","c-equations-2d","c-equations-2e","c-equations-2f"]],["c-sommes",["c-sommes-3a","c-sommes-3b","c-sommes-4a","c-sommes-4b","c-sommes-10"]],["c-derivees",["c-derivees-5a","c-derivees-5b","c-derivees-5c","c-derivees-5d","c-derivees-5e","c-derivees-5f"]],["c-identites",["c-identites-6","c-identites-9a","c-identites-9b","c-identites-9c"]],["c-graphes",["c-graphes-7a","c-graphes-7b","c-graphes-8","fig13","c-graphes-13a","c-graphes-13b","c-graphes-13c","c-graphes-13d","c-graphes-13e","c-graphes-13f","c-graphes-13g"]],["c-arctan",["c-arctan-11a","c-arctan-11b","c-arctan-11c"]],["c-limites",["c-limites-12a","c-limites-12b","c-limites-12c","c-limites-12d","c-limites-12e"]]],"exo":[["e-cyclo-cours",["c-methodes-m1","c-methodes-m2","c-methodes-m3"]],["e-cyclo-1",["c-valeurs-1a","c-valeurs-1b","c-valeurs-1c","c-valeurs-1d","c-valeurs-1e","c-valeurs-1f"]],["e-cyclo-2",["c-equations-2a","c-equations-2b","c-equations-2c","c-equations-2d","c-equations-2e","c-equations-2f"]],["e-cyclo-3",["c-sommes-3a","c-sommes-3b"]],["e-cyclo-4",["c-sommes-4a","c-sommes-4b"]],["e-cyclo-5",["c-derivees-5a","c-derivees-5b","c-derivees-5c","c-derivees-5d","c-derivees-5e","c-derivees-5f"]],["e-cyclo-6",["c-identites-6"]],["e-cyclo-7",["c-graphes-7a","c-graphes-7b"]],["e-cyclo-8",["c-graphes-8"]],["e-cyclo-9",["c-identites-9a","c-identites-9b","c-identites-9c"]],["e-cyclo-10",["c-sommes-10"]],["e-cyclo-11",["c-arctan-11a","c-arctan-11b","c-arctan-11c"]],["e-cyclo-12",["c-limites-12a","c-limites-12b","c-limites-12c","c-limites-12d","c-limites-12e"]],["e-cyclo-13",["fig13","c-graphes-13a","c-graphes-13b","c-graphes-13c","c-graphes-13d","c-graphes-13e","c-graphes-13f","c-graphes-13g"]]]},"explog":{"theme":[["l-methode",["lg-ex4"]],["l-base",["lg-s1a","lg-s1b","lg-s1c","lg-s1d","lg-s1e","lg-s1f","lg-s1g","lg-s1h","lg-s1i","lg-s1j"]],["l-passlog",["lg-s2a","lg-s2b","lg-s2c","lg-s2d","lg-s2e","lg-s3a","lg-s3b","lg-s3c","lg-s3d","lg-s3e","lg-s3f"]],["l-log",["lg-s4a","lg-s4b","lg-s4c","lg-s4d","lg-s4e","lg-s4f","lg-s4g","lg-s4h","lg-s4i","lg-s4j"]],["l-prop",["lg-s5a","lg-s5b","lg-s5c","lg-s5d","lg-s5e","lg-s5f","lg-s5g","lg-s5h","lg-s5i","lg-s5j"]],["l-ineqexp",["lg-s6a","lg-s6b","lg-s6c","lg-s6d","lg-s6e","lg-s6f","lg-s6g"]],["l-ineqlog",["lg-s6h","lg-s6i","lg-s6j","lg-s6k","lg-s6l"]],["l-pb",["lg-p2","lg-p3","lg-p4","lg-p5a","lg-p5b","lg-p5c"]],["l-pbe",["lg-6a","lg-6b","lg-6c","lg-7a","lg-7b","lg-7c"]],["l-dexp",["lg-d29a","lg-d29b","lg-d29c","lg-d29d","lg-d30"]],["l-deriv",["lg-r31a","lg-r31b","lg-r31c","lg-r31d","lg-d33-1","lg-d33-2","lg-d33-3","lg-d33-4","lg-d33-5","lg-d33-6","lg-d33-7","lg-d33-8","lg-d33-9","lg-d33-10","lg-d33-11","lg-d33-12"]],["l-limref",["lg-l1a","lg-l1b","lg-l1c","lg-l1d","lg-l1e","lg-l1f","lg-l1g","lg-l1h","lg-l2a","lg-l2b","lg-l2c","lg-l2d","lg-l2e","lg-l2f","lg-l2g","lg-l2h"]],["l-hosp",["lg-r36-1","lg-r36-2","lg-r36-3","lg-h36a","lg-h36b","lg-h36c","lg-h36d","lg-h36e","lg-h36f","lg-h36g","lg-h36h"]],["l-etude",["lg-et1a","lg-et1b","lg-et1c","lg-et1d","lg-et1e","lg-et1f","lg-et2","lg-et3"]],["l-logist",["lg-et4a","lg-et4b","lg-et4c","lg-et4d","lg-et4e","lg-et5a","lg-et5b","lg-et5c"]]],"exo":[["e-explog-ex4",["lg-ex4"]],["e-explog-s1",["lg-s1a","lg-s1b","lg-s1c","lg-s1d","lg-s1e","lg-s1f","lg-s1g","lg-s1h","lg-s1i","lg-s1j"]],["e-explog-s2",["lg-s2a","lg-s2b","lg-s2c","lg-s2d","lg-s2e"]],["e-explog-s3",["lg-s3a","lg-s3b","lg-s3c","lg-s3d","lg-s3e","lg-s3f"]],["e-explog-s4",["lg-s4a","lg-s4b","lg-s4c","lg-s4d","lg-s4e","lg-s4f","lg-s4g","lg-s4h","lg-s4i","lg-s4j"]],["e-explog-s5",["lg-s5a","lg-s5b","lg-s5c","lg-s5d","lg-s5e","lg-s5f","lg-s5g","lg-s5h","lg-s5i","lg-s5j"]],["e-explog-s6",["lg-s6a","lg-s6b","lg-s6c","lg-s6d","lg-s6e","lg-s6f","lg-s6g","lg-s6h","lg-s6i","lg-s6j","lg-s6k","lg-s6l"]],["e-explog-2",["lg-p2"]],["e-explog-3",["lg-p3"]],["e-explog-4",["lg-p4"]],["e-explog-5",["lg-p5a","lg-p5b","lg-p5c"]],["e-explog-6",["lg-6a","lg-6b","lg-6c"]],["e-explog-7",["lg-7a","lg-7b","lg-7c"]],["e-explog-p29",["lg-d29a","lg-d29b","lg-d29c","lg-d29d"]],["e-explog-p30",["lg-d30"]],["e-explog-r31",["lg-r31a","lg-r31b","lg-r31c","lg-r31d"]],["e-explog-p33",["lg-d33-1","lg-d33-2","lg-d33-3","lg-d33-4","lg-d33-5","lg-d33-6","lg-d33-7","lg-d33-8","lg-d33-9","lg-d33-10","lg-d33-11","lg-d33-12"]],["e-explog-l1",["lg-l1a","lg-l1b","lg-l1c","lg-l1d","lg-l1e","lg-l1f","lg-l1g","lg-l1h"]],["e-explog-l2",["lg-l2a","lg-l2b","lg-l2c","lg-l2d","lg-l2e","lg-l2f","lg-l2g","lg-l2h"]],["e-explog-r36",["lg-r36-1","lg-r36-2","lg-r36-3"]],["e-explog-p36",["lg-h36a","lg-h36b","lg-h36c","lg-h36d","lg-h36e","lg-h36f","lg-h36g","lg-h36h"]],["e-explog-et1",["lg-et1a","lg-et1b","lg-et1c","lg-et1d","lg-et1e","lg-et1f"]],["e-explog-et2",["lg-et2"]],["e-explog-et3",["lg-et3"]],["e-explog-et4",["lg-et4a","lg-et4b","lg-et4c","lg-et4d","lg-et4e"]],["e-explog-et5",["lg-et5a","lg-et5b","lg-et5c"]]]},"recip":{"theme":[["r-cours",["rc-ex1","rc-ex2","rc-r1","rc-r2"]],["r-inject",["rc-p2","rc-1a","rc-1d","rc-1e","rc-1g","rc-1h","rc-1i","rc-2","rc-6"]],["r-restr",["rc-p4","rc-1b","rc-1c","rc-1f","rc-1j"]],["r-compo",["rc-4","rc-5","rc-3","rc-7"]],["r-deriv",["rc-12ex","rc-12-1","rc-12-2","rc-12-3"]]],"exo":[["e-recip-cours",["rc-ex1","rc-ex2"]],["e-recip-p2",["rc-p2"]],["e-recip-p4",["rc-p4"]],["e-recip-res",["rc-r1","rc-r2"]],["e-recip-1",["rc-1a","rc-1b","rc-1c","rc-1d","rc-1e","rc-1f","rc-1g","rc-1h","rc-1i","rc-1j"]],["e-recip-2",["rc-2"]],["e-recip-3",["rc-3"]],["e-recip-4",["rc-4"]],["e-recip-5",["rc-5"]],["e-recip-6",["rc-6"]],["e-recip-7",["rc-7"]],["e-recip-12",["rc-12ex","rc-12-1","rc-12-2","rc-12-3"]]]},"combi":{"theme":[["k-mult",["kc-voit","kp-1","kp-8","kv-10","kv-19"]],["k-perm",["kp-2","kp-3a","kp-5","kc-ronde","kv-4"]],["k-permrep",["kc-lille","kc-pav","kv-2","kv-11"]],["k-arr",["kp-3b","kp-4","kp-7","kc-mots","kv-1","kv-3","kv-8"]],["k-arrrep",["kp-6","kc-chiff","kv-17","kv-18"]],["k-comb",["kp-9","kp-10","kc-main","kv-5","kv-6","kv-7","kv-9","kv-12","kv-13","kv-14","kv-15","kv-16","kv-20"]],["k-pascal",["kc-prop","kc-pascal"]],["k-newton",["kn-46","kn-1a","kn-1b","kn-1c","kn-1d","kn-2a","kn-2b","kn-2c","kn-2d","kn-3"]]],"exo":[["e-combi-intro",["kp-1","kp-2","kp-3a","kp-3b","kp-4","kp-5","kp-6","kp-7","kp-8","kp-9","kp-10"]],["e-combi-cours",["kc-voit","kc-ronde","kc-lille","kc-pav","kc-mots","kc-chiff","kc-main"]],["e-combi-v1",["kv-1","kv-2","kv-3","kv-4","kv-5","kv-6","kv-7","kv-8","kv-9","kv-10"]],["e-combi-v2",["kv-11","kv-12","kv-13","kv-14","kv-15","kv-16","kv-17","kv-18","kv-19","kv-20"]],["e-combi-pascal",["kc-prop","kc-pascal"]],["e-combi-newton",["kn-46","kn-1a","kn-1b","kn-1c","kn-1d","kn-2a","kn-2b","kn-2c","kn-2d","kn-3"]]]}}</script>
 
 <button type="button" class="fab" id="ws-open" aria-controls="ws">✎ Brouillon</button>
 <aside class="ws" id="ws" aria-label="Brouillon" hidden>
@@ -10307,7 +11547,7 @@ footer.foot em{font-style:italic}
     </div>
 
     <div class="pane" data-pane="formules" hidden>
-      <div class="sort fm-switch" role="group" aria-label="Formulaire"><button type="button" class="fm-sw" data-fm="complexes" aria-pressed="true">Complexes</button><button type="button" class="fm-sw" data-fm="recip" aria-pressed="false">Réciproques</button><button type="button" class="fm-sw" data-fm="cyclo" aria-pressed="false">Cyclométriques</button><button type="button" class="fm-sw" data-fm="explog" aria-pressed="false">Exp. et log</button></div>
+      <div class="sort fm-switch" role="group" aria-label="Formulaire"><button type="button" class="fm-sw" data-fm="complexes" aria-pressed="true">Complexes</button><button type="button" class="fm-sw" data-fm="recip" aria-pressed="false">Réciproques</button><button type="button" class="fm-sw" data-fm="cyclo" aria-pressed="false">Cyclométriques</button><button type="button" class="fm-sw" data-fm="explog" aria-pressed="false">Exp. et log</button><button type="button" class="fm-sw" data-fm="combi" aria-pressed="false">Combinatoire</button></div>
       <div class="fm-set" data-course="complexes">
       <div class="fm-head"><h3>Nombres complexes</h3><span class="hint">Formulaire complet · <span class="fm-star">★</span> hors cours</span></div>
       <section class="fm-grp">
@@ -10645,6 +11885,50 @@ footer.foot em{font-style:italic}
           <div class="fm-row"><dt>Logistique</dt><dd>$\dfrac{C}{1+b\,e^{-kx}}$ : départ $\dfrac{C}{1+b}$, plafond $C$, croissance maximale à $\dfrac C2$</dd></div>
         </dl>
         <button type="button" class="fm-go" data-go="lg-et1a">S’entraîner : Étude 1 · p. 37 →</button>
+      </section>
+      </div>
+      <div class="fm-set" data-course="combi" hidden>
+      <div class="fm-head"><h3>Analyse combinatoire</h3><span class="hint">Formulaire complet</span></div>
+      <section class="fm-grp">
+        <h4>Choisir la formule</h4>
+        <dl>
+          <div class="fm-row"><dt>Tous les objets</dt><dd>on les range tous : permutation $P_{n}=n!$ (avec objets identiques : $\dfrac{n!}{n_{1}!\cdots n_{r}!}$)</dd></div>
+          <div class="fm-row"><dt>Ordre + sans répét.</dt><dd>arrangement $A_{n}^{k}=\dfrac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1)$</dd></div>
+          <div class="fm-row"><dt>Ordre + répétition</dt><dd>$\overline{A}_{n}^{\,k}=n^{k}$ (codes, plaques, tirages avec remise)</dd></div>
+          <div class="fm-row"><dt>Sans ordre</dt><dd>combinaison $C_{n}^{k}=\dfrac{A_{n}^{k}}{k!}=\dfrac{n!}{(n-k)!\,k!}$ (comités, mains, groupes)</dd></div>
+        </dl>
+        <button type="button" class="fm-go" data-go="kv-1">S’entraîner : Exercice 1 · p. 6 →</button>
+      </section>
+      <section class="fm-grp">
+        <h4>Techniques</h4>
+        <dl>
+          <div class="fm-row"><dt>Multiplication</dt><dd>choix successifs indépendants : $n_{1}\times n_{2}\times\cdots$</dd></div>
+          <div class="fm-row"><dt>Cas disjoints</dt><dd>« au moins », « ou » : on additionne les cas (3 H + 2 F, puis 2 H + 3 F)</dd></div>
+          <div class="fm-row"><dt>Complémentaire</dt><dd>total $-$ cas interdits (ex. : comités où X et Y siègent ensemble)</dd></div>
+          <div class="fm-row"><dt>Contrainte</dt><dd>on place d’abord l’objet contraint (chiffre des unités, premier chiffre $\neq0$)</dd></div>
+          <div class="fm-row"><dt>Table ronde</dt><dd>$(n-1)!$ ; sous-ensembles d’un ensemble à $n$ éléments : $2^{n}$</dd></div>
+        </dl>
+        <button type="button" class="fm-go" data-go="kv-7">S’entraîner : Exercice 7 · p. 7 →</button>
+      </section>
+      <section class="fm-grp">
+        <h4>Nombres $C_{n}^{k}$</h4>
+        <dl>
+          <div class="fm-row"><dt>Symétrie</dt><dd>$C_{n}^{k}=C_{n}^{n-k}$</dd></div>
+          <div class="fm-row"><dt>Pascal</dt><dd>$C_{n}^{k}=C_{n-1}^{k-1}+C_{n-1}^{k}$</dd></div>
+          <div class="fm-row"><dt>Bords</dt><dd>$C_{n}^{0}=C_{n}^{n}=1$ ; $C_{n}^{1}=n$ ; $0!=1$</dd></div>
+          <div class="fm-row"><dt>Somme</dt><dd>$C_{n}^{0}+C_{n}^{1}+\cdots+C_{n}^{n}=2^{n}$</dd></div>
+        </dl>
+        <button type="button" class="fm-go" data-go="kc-pascal">S’entraîner : Triangle · p. 10 →</button>
+      </section>
+      <section class="fm-grp">
+        <h4>Binôme de Newton</h4>
+        <dl>
+          <div class="fm-row"><dt>Formule</dt><dd>$(a+b)^{n}=\displaystyle\sum_{i=0}^{n}C_{n}^{i}\,a^{n-i}b^{i}$</dd></div>
+          <div class="fm-row"><dt>Terme général</dt><dd>$T_{i}=C_{n}^{i}\,a^{n-i}b^{i}$ : on cherche $i$ tel que l’exposant de $x$ vaut $p$</dd></div>
+          <div class="fm-row"><dt>Signes</dt><dd>$(a-b)^{n}$ : les signes alternent</dd></div>
+          <div class="fm-row"><dt>Ligne 5</dt><dd>$1\;5\;10\;10\;5\;1$ ; ligne 6 : $1\;6\;15\;20\;15\;6\;1$</dd></div>
+        </dl>
+        <button type="button" class="fm-go" data-go="kn-2a">S’entraîner : Ex. 2 · p. 12 →</button>
       </section>
       </div>
     </div>
