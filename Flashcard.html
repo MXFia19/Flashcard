@@ -157,6 +157,48 @@
                 { front: "Afwisselend eten", back: "Manger varié" }, { front: "De koolhydraten", back: "Les glucides" },
                 { front: "Het bloeddruk", back: "La tension artérielle" }, { front: "De bewaarmiddelen", back: "Les conservateurs" },
                 { front: "Vermijden", back: "Éviter" }, { front: "Bevatten", back: "Contenir" }
+            ],
+            "Verbes irréguliers : traduction": [
+                { front: "bakken", back: "cuire" }, { front: "beginnen", back: "commencer" },
+                { front: "begrijpen", back: "comprendre" }, { front: "bezoeken", back: "visiter" },
+                { front: "bieden", back: "offrir" }, { front: "bijten", back: "mordre" },
+                { front: "blijven", back: "rester" }, { front: "breken", back: "casser, briser" },
+                { front: "brengen", back: "apporter" }, { front: "denken", back: "penser" },
+                { front: "doen", back: "faire" }, { front: "dragen", back: "porter" },
+                { front: "drinken", back: "boire" }, { front: "duiken", back: "plonger" },
+                { front: "eten", back: "manger" }, { front: "gaan", back: "aller" },
+                { front: "geven", back: "donner" }, { front: "hangen", back: "(sus)pendre" },
+                { front: "hebben", back: "avoir" }, { front: "helpen", back: "aider" },
+                { front: "houden", back: "tenir" }, { front: "kiezen", back: "choisir" },
+                { front: "kijken", back: "regarder" }, { front: "klimmen", back: "grimper" },
+                { front: "komen", back: "venir" }, { front: "kopen", back: "acheter" },
+                { front: "krijgen", back: "recevoir" }, { front: "kunnen", back: "pouvoir (capacité)" },
+                { front: "lachen", back: "rire" }, { front: "laten", back: "laisser, faire" },
+                { front: "lezen", back: "lire" }, { front: "liggen", back: "être couché, se trouver" },
+                { front: "lopen", back: "courir" }, { front: "moeten", back: "devoir" },
+                { front: "mogen", back: "pouvoir (autorisation)" }, { front: "nemen", back: "prendre" },
+                { front: "ontbijten", back: "prendre le petit-déjeuner" }, { front: "rijden", back: "rouler" }
+            ],
+            "Verbes irréguliers : prétérit et participe": [
+                { front: "bakken (cuire)", back: "bakte – bakten – gebakken" }, { front: "beginnen (commencer)", back: "begon – begonnen – begonnen (zijn)" },
+                { front: "begrijpen (comprendre)", back: "begreep – begrepen – begrepen" }, { front: "bezoeken (visiter)", back: "bezocht – bezochten – bezocht" },
+                { front: "bieden (offrir)", back: "bood – boden – geboden" }, { front: "bijten (mordre)", back: "beet – beten – gebeten" },
+                { front: "blijven (rester)", back: "bleef – bleven – gebleven (zijn)" }, { front: "breken (casser, briser)", back: "brak – braken – gebroken" },
+                { front: "brengen (apporter)", back: "bracht – brachten – gebracht" }, { front: "denken (penser)", back: "dacht – dachten – gedacht" },
+                { front: "doen (faire)", back: "deed – deden – gedaan" }, { front: "dragen (porter)", back: "droeg – droegen – gedragen" },
+                { front: "drinken (boire)", back: "dronk – dronken – gedronken" }, { front: "duiken (plonger)", back: "dook – doken – gedoken (zijn/hebben)" },
+                { front: "eten (manger)", back: "at – aten – gegeten" }, { front: "gaan (aller)", back: "ging – gingen – gegaan (zijn)" },
+                { front: "geven (donner)", back: "gaf – gaven – gegeven" }, { front: "hangen ((sus)pendre)", back: "hing – hingen – gehangen" },
+                { front: "hebben (avoir)", back: "had – hadden – gehad" }, { front: "helpen (aider)", back: "hielp – hielpen – geholpen" },
+                { front: "houden (tenir)", back: "hield – hielden – gehouden" }, { front: "kiezen (choisir)", back: "koos – kozen – gekozen" },
+                { front: "kijken (regarder)", back: "keek – keken – gekeken" }, { front: "klimmen (grimper)", back: "klom – klommen – geklommen (zijn/hebben)" },
+                { front: "komen (venir)", back: "kwam – kwamen – gekomen (zijn)" }, { front: "kopen (acheter)", back: "kocht – kochten – gekocht" },
+                { front: "krijgen (recevoir)", back: "kreeg – kregen – gekregen" }, { front: "kunnen (pouvoir (capacité))", back: "kon – konden – gekund" },
+                { front: "lachen (rire)", back: "lachte – lachten – gelachen" }, { front: "laten (laisser, faire)", back: "liet – lieten – gelaten" },
+                { front: "lezen (lire)", back: "las – lazen – gelezen" }, { front: "liggen (être couché, se trouver)", back: "lag – lagen – gelegen" },
+                { front: "lopen (courir)", back: "liep – liepen – gelopen (zijn/hebben)" }, { front: "moeten (devoir)", back: "moest – moesten – gemoeten" },
+                { front: "mogen (pouvoir (autorisation))", back: "mocht – mochten – gemogen" }, { front: "nemen (prendre)", back: "nam – namen – genomen" },
+                { front: "ontbijten (prendre le petit-déjeuner)", back: "ontbeet – ontbeten – ontbeten" }, { front: "rijden (rouler)", back: "reed – reden – gereden (zijn/hebben)" }
             ]
         };
         const ALL_VOCABULARY_NL = Object.values(VOCABULARY_NL).flat();
@@ -317,7 +359,11 @@
                     else setFinished(true);
                     return;
                 }
-                if (input.trim().toLowerCase() === answerText.trim().toLowerCase()) setStatus('correct');
+                const norm = (t) => t.toLowerCase().replace(/[–—]/g, '-').replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+                const noParen = (t) => t.replace(/\([^)]*\)/g, '');
+                const given = norm(input);
+                const accepted = [answerText, noParen(answerText), ...answerText.split(/[,;]/), ...noParen(answerText).split(/[,;]/)].map(norm).filter(Boolean);
+                if (given && accepted.includes(given)) setStatus('correct');
                 else setStatus('wrong');
             };
 
@@ -542,7 +588,8 @@
             // SUPPRESSION DE LA BASE D'HISTOIRE ICI (Les jeux ne liront plus l'histoire)
             const listData = useMemo(() => {
                 if (activeCategory === "Tout le néerlandais" || VOCABULARY_NL[activeCategory]) {
-                    return { cards: activeCategory === "Tout le néerlandais" ? ALL_VOCABULARY_NL : VOCABULARY_NL[activeCategory], langFront: 'nl', langBack: 'fr' };
+                    const backIsDutch = activeCategory === "Verbes irréguliers : prétérit et participe";
+                    return { cards: activeCategory === "Tout le néerlandais" ? ALL_VOCABULARY_NL : VOCABULARY_NL[activeCategory], langFront: 'nl', langBack: backIsDutch ? 'nl' : 'fr' };
                 }
                 if (activeCategory === "Tout le vocabulaire" || VOCABULARY_DB[activeCategory]) {
                     return { cards: activeCategory === "Tout le vocabulaire" ? ALL_VOCABULARY : VOCABULARY_DB[activeCategory], langFront: 'es', langBack: 'fr' };
@@ -618,7 +665,7 @@
                     <main className="flex-1 p-4 w-full">
                         {activeTab !== 'create' && activeTab !== 'history' && (
                             <div className="mb-6 flex gap-2">
-                                <select value={activeCategory} onChange={(e) => setActiveCategory(e.target.value)} className="flex-1 pl-4 pr-10 py-3 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 focus:ring-brand-500 font-bold text-slate-700 dark:text-slate-200 outline-none appearance-none cursor-pointer truncate">
+                                <select value={activeCategory} onChange={(e) => setActiveCategory(e.target.value)} className="flex-1 min-w-0 w-0 pl-4 pr-10 py-3 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 focus:ring-brand-500 font-bold text-slate-700 dark:text-slate-200 outline-none appearance-none cursor-pointer truncate">
                                     <optgroup label="Listes d'Espagnol">
                                         <option value="Tout le vocabulaire">📚 Tout le vocabulaire</option>
                                         {Object.keys(VOCABULARY_DB).map(c => <option key={c} value={c}>{c}</option>)}
